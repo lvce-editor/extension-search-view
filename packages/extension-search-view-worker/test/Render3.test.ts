@@ -70,7 +70,7 @@ test('queues DOM updates and returns the parent title to the renderer worker', a
   const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[]) => 17)
   RendererProcess.set(createMockRpc({ commandMap: { 'Viewlet.queueCommands': queueCommands } }))
   const uid = 5
-  const oldState = { ...createDefaultState(), uid, parentUid: 42 }
+  const oldState = { ...createDefaultState(), parentUid: 42, uid }
   const newState = { ...oldState, searchValue: 'test' }
   ExtensionSearchViewStates.set(uid, oldState, newState)
 
