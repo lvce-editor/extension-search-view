@@ -66,21 +66,21 @@ test('updates ExtensionSearchViewStates with newState', async () => {
   expect(updatedOldState).toBe(newState)
 })
 
-test('queues renderer commands and returns a lightweight commit marker', async () => {
+test('queues DOM updates and returns the parent title to the renderer worker', async () => {
   const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[]) => 17)
   RendererProcess.set(createMockRpc({ commandMap: { 'Viewlet.queueCommands': queueCommands } }))
   const uid = 5
-  const oldState = createDefaultState()
+  const oldState = { ...createDefaultState(), uid, parentUid: 42 }
   const newState = { ...oldState, searchValue: 'test' }
   ExtensionSearchViewStates.set(uid, oldState, newState)
 
   const result = await Render3.render3(uid, [DiffType.RenderSearchValue])
 
-  expect(queueCommands).toHaveBeenCalledWith(uid, [
-    ['Viewlet.setValueByName', 0, 'extensions', 'test'],
-    ['Viewlet.send', 0, 'setTitle', 'Extensions: Marketplace'],
+  expect(queueCommands).toHaveBeenCalledWith(uid, [['Viewlet.setValueByName', uid, 'extensions', 'test']])
+  expect(result).toEqual([
+    ['Viewlet.send', 42, 'setTitle', 'Extensions: Marketplace'],
+    ['Viewlet.commitPending', uid, 17],
   ])
-  expect(result).toEqual([['Viewlet.commitPending', uid, 17]])
 })
 
 test('leaves focus context management with the renderer worker', async () => {
@@ -115,10 +115,11 @@ test('renders updates that arrive after the renderer worker computed the diff', 
   })
   await update(uid)
 
-  await Render3.render3(uid, diffResult)
+  const result = await Render3.render3(uid, diffResult)
 
-  expect(queueCommands).toHaveBeenCalledWith(uid, [
-    ['Viewlet.setValueByName', uid, 'extensions', '@enabled '],
+  expect(queueCommands).toHaveBeenCalledWith(uid, [['Viewlet.setValueByName', uid, 'extensions', '@enabled ']])
+  expect(result).toEqual([
     ['Viewlet.send', 0, 'setTitle', 'Extensions: Enabled'],
+    ['Viewlet.commitPending', uid, 29],
   ])
 })
