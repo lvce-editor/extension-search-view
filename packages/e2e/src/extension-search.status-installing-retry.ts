@@ -12,16 +12,17 @@ export const test: Test = async ({ expect, ExtensionSearch, Locator }) => {
   // assert
   const buttons = Locator('.ExtensionListItem .ExtensionActionButton')
   await expect(buttons).toHaveCount(1)
-  await expect(buttons.first()).toHaveText('Installing')
-  await expect(buttons.first()).toHaveAttribute('disabled', '')
+  const firstButton = buttons.nth(0)
+  await expect(firstButton).toHaveText('Installing')
+  await expect(firstButton).toHaveAttribute('disabled', '')
 
   // act
   await ExtensionSearch.setExtensionStatus(extensionId, 'not-installed', false)
 
   // assert
   await expect(buttons).toHaveCount(1)
-  await expect(buttons.first()).toHaveText('Install')
-  await expect(buttons.first()).toHaveAttribute('disabled', null)
+  await expect(firstButton).toHaveText('Install')
+  await expect(firstButton).toHaveAttribute('disabled', null)
   const name = Locator('.ExtensionListItemName')
   await expect(name).toHaveText('Atom One Dark Theme')
 }

@@ -170,3 +170,8 @@ export const sortBy = (): string => {
 }
 
 export const showRunningExtensions = (): string => I18nString.i18nString(UiStrings.ShowRunningExtensions)
+
+export const extensionSearchCompletions = (): string => I18nString.i18nString(UiStrings.ExtensionSearchCompletions)
+export const extensionSettings = (): string => I18nString.i18nString(UiStrings.ExtensionSettings)
+export const extensionSettingsFor = (id: string): string => I18nString.i18nString(UiStrings.ExtensionSettingsFor, { PH1: id })
+export const extensionIsLinked = (): string => I18nString.i18nString(UiStrings.ExtensionIsLinked)

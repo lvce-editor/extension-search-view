@@ -1,4 +1,5 @@
 import { expect, jest, test } from '@jest/globals'
+import type { ExtensionListItem } from '../src/parts/ExtensionListItem/ExtensionListItem.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.js'
 import * as ViewletExtensionsStrings from '../src/parts/ExtensionStrings/ExtensionStrings.js'
 import { handleInput } from '../src/parts/HandleInput/HandleInput.js'
@@ -24,7 +25,7 @@ const mockExtensions = [
   },
 ]
 
-const createMockExtensions = (count: number): readonly any[] => {
+const createMockExtensions = (count: number): readonly ExtensionListItem[] => {
   return Array.from({ length: count }, (_, index) => ({
     ...mockExtensions[0],
     id: `test-extension-${index}`,
@@ -102,7 +103,7 @@ test('handles error during search', async () => {
       },
     },
   ]
-  const state = { ...createDefaultState(), allExtensions: invalidExtensions as any, platform: Remote }
+  const state = { ...createDefaultState(), allExtensions: invalidExtensions, platform: Remote }
   try {
     const result = await handleInput(state, 'test')
 

@@ -11,6 +11,6 @@ export const test: Test = async ({ expect, ExtensionSearch, Locator }) => {
   }
 
   // assert
-  const firstItem = Locator('.ExtensionSearchCompletionItem').first()
+  const firstItem = Locator('.ExtensionSearchCompletionItem').nth(0)
   await expect(firstItem).toHaveClass('ExtensionSearchCompletionItemFocused')
 }

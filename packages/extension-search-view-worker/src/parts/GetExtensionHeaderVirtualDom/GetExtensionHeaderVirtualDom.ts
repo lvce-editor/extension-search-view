@@ -54,9 +54,11 @@ export const getExtensionHeaderVirtualDom = (
       DomEventListenerFunctions.HandleExtensionsInput,
       actions,
       [],
-      DomEventListenerFunctions.HandleInputFocus,
-      DomEventListenerFunctions.HandleInputBlur,
-      inputProperties,
+      {
+        inputProperties,
+        onBlur: DomEventListenerFunctions.HandleInputBlur,
+        onFocus: DomEventListenerFunctions.HandleInputFocus,
+      },
     ),
     ...completionDom,
   ]

@@ -1,7 +1,8 @@
+import type { RenderCommand } from '../RenderCommand/RenderCommand.ts'
 import type { State } from '../State/State.ts'
 import * as RenderTitle from '../RenderTitle/RenderTitle.ts'
 
-export const renderTitleCommand = (newState: State): readonly any[] => {
+export const renderTitleCommand = (newState: State): RenderCommand => {
   if (newState.parentUid === undefined) {
     return []
   }

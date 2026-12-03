@@ -10,7 +10,8 @@ export const test: Test = async ({ expect, ExtensionSearch, Locator }) => {
   // assert
   const names = Locator('.ExtensionListItemName')
   await expect(names).toHaveCount(10)
-  await expect(names.first()).toHaveText('Atom One Dark Theme')
+  const firstName = names.nth(0)
+  await expect(firstName).toHaveText('Atom One Dark Theme')
   const secondName = names.nth(1)
   await expect(secondName).toHaveText('Ayu Theme')
   const message = Locator('.NoExtensionsFoundMessage')

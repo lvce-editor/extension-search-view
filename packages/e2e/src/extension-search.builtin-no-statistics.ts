@@ -5,7 +5,7 @@ export const test: Test = async ({ expect, ExtensionSearch, Locator }) => {
   await ExtensionSearch.open()
 
   // assert
-  const extensionItem = Locator('.ExtensionListItem').first()
+  const extensionItem = Locator('.ExtensionListItem').nth(0)
   const authorName = extensionItem.locator('.ExtensionListItemAuthorName')
   await expect(authorName).toHaveText('builtin')
   const metadata = extensionItem.locator('.ExtensionListItemMetadata')

@@ -1,4 +1,5 @@
 import { expect, test } from '@jest/globals'
+import type { ContextMenuProps } from '../src/parts/ContextMenuProps/ContextMenuProps.ts'
 import { commandMap } from '../src/parts/CommandMap/CommandMap.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as ExtensionSearchViewStates from '../src/parts/ExtensionSearchViewStates/ExtensionSearchViewStates.ts'
@@ -53,7 +54,9 @@ test('category submenu uses a registered menu and exposes executable category fi
   expect(getMenuIds()).toContain(category.id)
   const state = { ...createDefaultState(), uid: 123 }
   const { uid } = state
-  const entries = getMenuEntries2(state, category.args![0])
+  const options = category.args![0] as ContextMenuProps
+  expect(options).toMatchObject({ subMenu: 'category' })
+  const entries = getMenuEntries2(state, options)
   expect(entries).toHaveLength(20)
   expect(entries.map((entry) => entry.label)).toContain('AI')
   expect(entries.map((entry) => entry.label)).toContain('SCM Providers')

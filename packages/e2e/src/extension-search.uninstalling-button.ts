@@ -10,7 +10,7 @@ export const test: Test = async ({ expect, ExtensionSearch, Locator }) => {
   await ExtensionSearch.setExtensionStatus(extensionId, 'uninstalling', false)
 
   // assert
-  const button = Locator('.ExtensionListItem .ExtensionActionButton').first()
+  const button = Locator('.ExtensionListItem .ExtensionActionButton').nth(0)
   await expect(button).toHaveText('Uninstalling')
   await expect(button).toHaveAttribute('disabled', '')
 }

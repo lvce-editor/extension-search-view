@@ -10,6 +10,6 @@ export const test: Test = async ({ expect, ExtensionSearch, Locator }) => {
   // assert
   const items = Locator('.ExtensionListItem')
   await expect(items).toHaveCount(2)
-  const firstItemName = items.first().locator('.ExtensionListItemName')
+  const firstItemName = Locator('.ExtensionListItem[aria-posinset="1"] .ExtensionListItemName')
   await expect(firstItemName).toHaveText('Ayu Theme')
 }

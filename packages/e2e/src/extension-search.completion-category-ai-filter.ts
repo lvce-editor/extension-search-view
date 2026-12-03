@@ -12,6 +12,7 @@ export const test: Test = async ({ expect, ExtensionSearch, Locator }) => {
   const items = Locator('.ExtensionSearchCompletionItem')
   const lastItem = items.nth(5)
   await expect(items).toHaveCount(6)
-  await expect(items.first()).toHaveText('@category:"ai"')
+  const firstItem = items.nth(0)
+  await expect(firstItem).toHaveText('@category:"ai"')
   await expect(lastItem).toHaveText('@category:"visualization"')
 }

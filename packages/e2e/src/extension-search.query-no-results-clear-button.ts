@@ -10,7 +10,7 @@ export const test: Test = async ({ expect, ExtensionSearch, Locator }) => {
   // assert
   const message = Locator('.NoExtensionsFoundMessage')
   await expect(message).toBeVisible()
-  const clearButton = Locator('.SearchFieldButton').first()
+  const clearButton = Locator('.SearchFieldButton').nth(0)
   await expect(clearButton).toHaveAttribute('class', 'SearchFieldButton')
 
   // act

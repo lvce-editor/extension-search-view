@@ -1,4 +1,3 @@
-export const handleError = async (error: any, notify = true, prefix = ''): Promise<void> => {
-  // @ts-ignore
+export const handleError = async (error: unknown, notify = true, prefix = ''): Promise<void> => {
   console.error(error)
 }

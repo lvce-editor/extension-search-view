@@ -13,8 +13,7 @@ export const loadContentWithContext = async (context: AsyncCommandContext<State>
   const { uid } = context.getState()
   const loadToken = ExtensionLoading.getToken(uid)
   try {
-    const initialState = context.getState()
-    const { assetDir, platform, width } = initialState
+    const { assetDir, platform, width } = context.getState()
     const { deltaY, searchValue: restoredSearchValue } = RestoreState.restoreState(savedState)
     const size = GetViewletSize.getViewletSize(width)
     const scrollSensitivity = 1

@@ -1,3 +1,4 @@
+import type { RenderCommand } from '../RenderCommand/RenderCommand.ts'
 import type { State } from '../State/State.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
 import * as GetListHeight from '../GetListHeight/GetListHeight.ts'
@@ -7,7 +8,7 @@ import * as Px from '../Px/Px.ts'
 import * as RenderMethod from '../RenderMethod/RenderMethod.ts'
 import * as ScrollBarFunctions from '../ScrollBarFunctions/ScrollBarFunctions.ts'
 
-export const renderScrollBar = (newState: State): readonly any[] => {
+export const renderScrollBar = (newState: State): RenderCommand => {
   const availableHeight = newState.height - newState.headerHeight
   const listHeight = GetListHeight.getListHeight(newState.items.length, newState.itemHeight, availableHeight)
   const total = newState.items.length

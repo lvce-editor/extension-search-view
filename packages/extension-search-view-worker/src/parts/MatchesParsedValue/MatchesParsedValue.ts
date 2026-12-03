@@ -26,7 +26,7 @@ const matchesCategory = (extension: ExtensionListItem, category: string): boolea
 
 export const matchesParsedValue = (extension: ExtensionListItem, parsedValue: ParsedExtensionSearchValue): boolean => {
   const extensionIsDisabled = isExtensionDisabled(extension.disabled, extension.status)
-  if ((parsedValue.disabled && !extensionIsDisabled) || (parsedValue.enabled && extensionIsDisabled)) {
+  if (extensionIsDisabled ? parsedValue.enabled : parsedValue.disabled) {
     return false
   }
   if (parsedValue.linked && !extension.linked) {

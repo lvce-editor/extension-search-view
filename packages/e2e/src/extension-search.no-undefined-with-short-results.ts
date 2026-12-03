@@ -3,7 +3,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 export const test: Test = async ({ expect, ExtensionSearch, Locator }) => {
   // arrange
   await ExtensionSearch.open()
-  const undefinedText = Locator('.Extensions .List').locator('text=undefined')
+  const undefinedText = Locator('.Extensions .List *', { hasText: 'undefined' })
   const items = Locator('.ExtensionListItem')
   const noResultsMessage = Locator('.NoExtensionsFoundMessage')
 

@@ -2,12 +2,13 @@ import { expect, test } from '@jest/globals'
 import { ExtensionManagementWorker } from '@lvce-editor/rpc-registry'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { enableWorkspace } from '../src/parts/EnableWorkspace/EnableWorkspace.ts'
+import { createExtension } from '../test-fixtures/CreateExtension.ts'
 
 test('enableWorkspace enables the focused extension in the workspace', async () => {
   using mockRpc = ExtensionManagementWorker.registerMockRpc({
     'Extensions.enableWorkspace'() {},
   })
-  const extension = { id: 'test-id' } as any
+  const extension = createExtension({ id: 'test-id' })
   const state = { ...createDefaultState(), allExtensions: [extension], focusedIndex: 0, items: [extension] }
   const result = await enableWorkspace(state)
   expect(result.items[0].status).toBe('enabled')

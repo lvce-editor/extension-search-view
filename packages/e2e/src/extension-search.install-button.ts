@@ -20,5 +20,6 @@ export const test: Test = async ({ expect, ExtensionSearch, Locator }) => {
   // assert
   const buttons = Locator('.ExtensionListItem .ExtensionActionButton')
   await expect(buttons).toHaveCount(1)
-  await expect(buttons.first()).toHaveText('Install')
+  const firstButton = buttons.nth(0)
+  await expect(firstButton).toHaveText('Install')
 }

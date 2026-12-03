@@ -8,7 +8,7 @@ export const test: Test = async ({ expect, ExtensionSearch, Locator }) => {
   await ExtensionSearch.handleInput('atom')
 
   // act
-  const settingsButton = Locator('.ExtensionListItemActionManage').first()
+  const settingsButton = Locator('.ExtensionListItemActionManage').nth(0)
   await expect(settingsButton).toBeVisible()
   // Exercise the actual DOM listener; the page object only calls the handler directly.
   // eslint-disable-next-line e2e/no-direct-click, @typescript-eslint/no-deprecated

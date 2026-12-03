@@ -7,7 +7,7 @@ export const test: Test = async ({ Command, ContextMenu, expect, ExtensionSearch
   await ExtensionSearch.handleClickFilter()
 
   const menus = Locator('.Menu')
-  const category = menus.nth(0).locator('text=Category')
+  const category = Locator('.Menu .MenuItem', { hasText: 'Category' })
 
   // act
   // eslint-disable-next-line @typescript-eslint/no-deprecated
@@ -18,7 +18,7 @@ export const test: Test = async ({ Command, ContextMenu, expect, ExtensionSearch
   const subMenu = menus.nth(1)
   const menuItems = subMenu.locator('.MenuItem')
   await expect(menuItems).toHaveCount(20)
-  const themesItem = subMenu.locator('text=Themes')
+  const themesItem = Locator('.Menu .MenuItem', { hasText: 'Themes' })
   await expect(themesItem).toBeVisible()
 
   // act

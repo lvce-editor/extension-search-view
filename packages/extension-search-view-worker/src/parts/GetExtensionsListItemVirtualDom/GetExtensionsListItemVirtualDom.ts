@@ -51,7 +51,7 @@ const getLinkedIconVirtualDom = (linked: boolean): readonly VirtualDomNode[] => 
       childCount: 0,
       className: linkedIconClassName,
       role: AriaRoles.Image,
-      title: 'Extension is linked',
+      title: ExtensionStrings.extensionIsLinked(),
       type: VirtualDomElements.Div,
     },
   ]

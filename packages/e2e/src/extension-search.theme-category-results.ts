@@ -9,7 +9,7 @@ export const test: Test = async ({ expect, ExtensionSearch, Locator }) => {
 
   // assert
   const items = Locator('.ExtensionListItem')
-  const firstItem = items.first()
+  const firstItem = items.nth(0)
   const secondItem = items.nth(1)
   await expect(items).toHaveCount(2)
   const firstItemName = firstItem.locator('.ExtensionListItemName')

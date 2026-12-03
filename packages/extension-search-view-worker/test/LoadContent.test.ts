@@ -35,8 +35,7 @@ afterEach(() => {
     Object.defineProperty(globalThis, 'navigator', originalNavigatorDescriptor)
     return
   }
-  // @ts-expect-error
-  delete globalThis.navigator
+  delete (globalThis as Partial<typeof globalThis>).navigator
 })
 
 test('loadContent with default state and null savedState', async () => {
@@ -114,7 +113,11 @@ test('loadContent with Electron platform', async () => {
   expect(result.allExtensions).toHaveLength(1)
 })
 
-test('loadContent with small width', async () => {
+test.each([
+  { expected: 1, name: 'loadContent with small width', value: 100 },
+  { expected: 2, name: 'loadContent with normal width', value: 500 },
+  { expected: 3, name: 'loadContent with large width', value: 1000 },
+] as const)('$name', async ({ expected, value }) => {
   ExtensionManagementWorker.registerMockRpc({
     'Extensions.getAllExtensions'() {
       return mockExtensions
@@ -124,42 +127,10 @@ test('loadContent with small width', async () => {
     ...createDefaultState(),
     assetDir: '/assets',
     platform: Remote,
-    width: 100,
+    width: value,
   }
   const result = await loadContent(state, null)
-  expect(result.size).toBe(1)
-})
-
-test('loadContent with normal width', async () => {
-  ExtensionManagementWorker.registerMockRpc({
-    'Extensions.getAllExtensions'() {
-      return mockExtensions
-    },
-  })
-  const state: State = {
-    ...createDefaultState(),
-    assetDir: '/assets',
-    platform: Remote,
-    width: 500,
-  }
-  const result = await loadContent(state, null)
-  expect(result.size).toBe(2)
-})
-
-test('loadContent with large width', async () => {
-  ExtensionManagementWorker.registerMockRpc({
-    'Extensions.getAllExtensions'() {
-      return mockExtensions
-    },
-  })
-  const state: State = {
-    ...createDefaultState(),
-    assetDir: '/assets',
-    platform: Remote,
-    width: 1000,
-  }
-  const result = await loadContent(state, null)
-  expect(result.size).toBe(3)
+  expect(result.size).toBe(expected)
 })
 
 test('loadContent with empty extensions array', async () => {

@@ -1,4 +1,5 @@
 import { ViewletCommand } from '@lvce-editor/constants'
+import type { RenderCommand } from '../RenderCommand/RenderCommand.ts'
 import type { State } from '../State/State.ts'
 import * as FocusId from '../FocusId/FocusId.ts'
 import * as InputName from '../InputName/InputName.ts'
@@ -14,7 +15,7 @@ const getSelector = (focus: number): string => {
   }
 }
 
-export const renderFocus = (newState: State): readonly any[] => {
+export const renderFocus = (newState: State): RenderCommand => {
   const { focus, uid } = newState
   if (!focus) {
     return []

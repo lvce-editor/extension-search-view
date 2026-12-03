@@ -14,10 +14,10 @@ export const test: Test = async ({ ContextMenu, expect, ExtensionSearch, Locator
   const filterMenu = Locator('.Menu')
   await expect(filterMenu).toBeVisible()
   try {
-    // The current runtime places the search-header anchor at 96px in the default layout.
+    // The pinned runner's CSS assertion accepts a single string.
+    // eslint-disable-next-line e2e/no-manual-retry -- The menu can clamp to either supported viewport position.
     await expect(filterMenu).toHaveCSS('top', '96px')
   } catch {
-    // A short viewport may move the menu to the top edge to keep it visible.
     await expect(filterMenu).toHaveCSS('top', '0px')
   }
   const menuItems = filterMenu.locator('.MenuItem')
