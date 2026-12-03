@@ -4,6 +4,11 @@ import * as Diff2 from '../Diff2/Diff2.ts'
 import * as ExtensionSearchViewStates from '../ExtensionSearchViewStates/ExtensionSearchViewStates.ts'
 import * as RendererProcess from '../RendererProcess/RendererProcess.ts'
 
+// The renderer worker owns the sidebar state, including its heading.
+const isRendererWorkerCommand = (command: readonly unknown[]): boolean => {
+  return command[0] === ViewletCommand.SetFocusContext || (command[0] === 'Viewlet.send' && command[2] === 'setTitle')
+}
+
 export const render3 = async (uid: number, diffResult: readonly number[]): Promise<readonly any[]> => {
   const { newState, oldState } = ExtensionSearchViewStates.get(uid)
   // Commands can update state while the renderer worker is sending the diff back.
@@ -13,8 +18,8 @@ export const render3 = async (uid: number, diffResult: readonly number[]): Promi
   if (!RendererProcess.isConnected()) {
     return commands
   }
-  const rendererWorkerCommands = commands.filter((command) => command[0] === ViewletCommand.SetFocusContext)
-  const rendererProcessCommands = commands.filter((command) => command[0] !== ViewletCommand.SetFocusContext)
+  const rendererWorkerCommands = commands.filter(isRendererWorkerCommand)
+  const rendererProcessCommands = commands.filter((command) => !isRendererWorkerCommand(command))
   if (rendererProcessCommands.length === 0) {
     return rendererWorkerCommands
   }
