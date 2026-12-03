@@ -1,12 +1,10 @@
-import { mergeClassNames, VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
+import { VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
 import type { CompletionItem } from '../CompletionItem/CompletionItem.ts'
 import type { VirtualDomNode } from '../VirtualDomNode/VirtualDomNode.ts'
 import * as AriaRoles from '../AriaRoles/AriaRoles.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
 import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEventListenerFunctions.ts'
 import { getCompletionLabelVirtualDom } from '../GetCompletionLabelVirtualDom/GetCompletionLabelVirtualDom.ts'
-
-const focusedClassName = mergeClassNames(ClassNames.ExtensionSearchCompletionItem, ClassNames.ExtensionSearchCompletionItemFocused)
 
 const getRootNodeCount = (nodes: readonly VirtualDomNode[]): number => {
   let count = 0
@@ -33,7 +31,7 @@ export const getCompletionItemVirtualDom = (item: CompletionItem, index: number,
     {
       ariaSelected: focused,
       childCount: getRootNodeCount(labelDom),
-      className: focused ? focusedClassName : ClassNames.ExtensionSearchCompletionItem,
+      className: focused ? ClassNames.FocusedCompletionItem : ClassNames.ExtensionSearchCompletionItem,
       id: `ExtensionSearchCompletion-${index}`,
       name: item.label,
       onPointerDown: DomEventListenerFunctions.HandlePointerDown,

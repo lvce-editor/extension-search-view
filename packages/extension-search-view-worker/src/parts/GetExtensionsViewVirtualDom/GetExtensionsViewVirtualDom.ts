@@ -9,14 +9,10 @@ import * as GetExtensionsVirtualDom from '../GetExtensionsVirtualDom/GetExtensio
 import { getNoExtensionsFoundVirtualDom } from '../GetNoExtensionsFoundVirtualDom/GetNoExtensionsFoundVirtualDom.ts'
 import { getScrollBarVirtualDom } from '../GetScrollBarVirtualDom/GetScrollBarVirtualDom.ts'
 import * as GetVisibleExtensions from '../GetVisibleExtensions/GetVisibleExtensions.ts'
-import * as MergeClassNames from '../MergeClassNames/MergeClassNames.ts'
-
-const extensionsViewClassName = MergeClassNames.mergeClassNames(ClassNames.Viewlet, ClassNames.Extensions)
-const contentClassName = MergeClassNames.mergeClassNames(ClassNames.Viewlet, ClassNames.List)
 
 const getContentNode = (scrollBarHeight: number): VirtualDomNode => ({
   childCount: scrollBarHeight > 0 ? 2 : 1,
-  className: contentClassName,
+  className: ClassNames.ExtensionListViewlet,
   type: VirtualDomElements.Div,
 })
 
@@ -24,7 +20,7 @@ const extensionsNode: VirtualDomNode = {
   ariaBusy: false,
   ariaLive: 'polite',
   childCount: 2,
-  className: extensionsViewClassName,
+  className: ClassNames.ExtensionsViewlet,
   role: AriaRoles.None,
   type: VirtualDomElements.Div,
 }
