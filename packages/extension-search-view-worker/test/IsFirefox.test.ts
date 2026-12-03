@@ -17,13 +17,11 @@ afterEach(() => {
     Object.defineProperty(globalThis, 'navigator', originalNavigatorDescriptor)
     return
   }
-  // @ts-expect-error
-  delete globalThis.navigator
+  delete (globalThis as Partial<typeof globalThis>).navigator
 })
 
 test('returns false when navigator is unavailable', () => {
-  // @ts-expect-error
-  delete globalThis.navigator
+  delete (globalThis as Partial<typeof globalThis>).navigator
 
   expect(getIsFirefox()).toBe(false)
 })

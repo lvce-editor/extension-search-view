@@ -9,7 +9,7 @@ const RE_WHITESPACE = /\s/
 
 const getCompletionText = (searchValue: string, completion: string, rangeEnd: number): string => {
   const hasTrailingWhitespace = RE_WHITESPACE.test(searchValue[rangeEnd] || '')
-  return completion.endsWith(':') || hasTrailingWhitespace ? completion : `${completion} `
+  return hasTrailingWhitespace || completion.endsWith(':') ? completion : `${completion} `
 }
 
 export const acceptCompletionWithContext = async (context: AsyncCommandContext<State>, label?: string): Promise<void> => {

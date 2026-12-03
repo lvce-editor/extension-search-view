@@ -10,10 +10,7 @@ import { getExtensionListItemClassName } from '../GetExtensionListItemClassName/
 import { getExtensionListItemFooter } from '../GetExtensionListItemFooter/GetExtensionListItemFooter.ts'
 import { getExtensionListItemId } from '../GetExtensionListItemId/GetExtensionListItemId.ts'
 import { getExtensionListItemStatisticsVirtualDom } from '../GetExtensionListItemStatisticsVirtualDom/GetExtensionListItemStatisticsVirtualDom.ts'
-import * as MergeClassNames from '../MergeClassNames/MergeClassNames.ts'
 import { text } from '../VirtualDomHelpers/VirtualDomHelpers.ts'
-
-const linkedIconClassName = MergeClassNames.mergeClassNames(ClassNames.MaskIcon, 'MaskIconLinkExternal', ClassNames.ExtensionListItemLinkedIcon)
 
 const getListItemDetail = (linked: boolean): VirtualDomNode => {
   return {
@@ -49,9 +46,9 @@ const getLinkedIconVirtualDom = (linked: boolean): readonly VirtualDomNode[] => 
     {
       ariaLabel: label,
       childCount: 0,
-      className: linkedIconClassName,
+      className: ClassNames.LinkedExtensionIcon,
       role: AriaRoles.Image,
-      title: 'Extension is linked',
+      title: ExtensionStrings.extensionIsLinked(),
       type: VirtualDomElements.Div,
     },
   ]

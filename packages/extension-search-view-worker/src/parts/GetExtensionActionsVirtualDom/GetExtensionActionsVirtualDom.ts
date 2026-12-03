@@ -3,15 +3,16 @@ import type { VirtualDomNode } from '../VirtualDomNode/VirtualDomNode.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
 import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEventListenerFunctions.ts'
 import * as ExtensionStatus from '../ExtensionStatus/ExtensionStatus.ts'
+import * as ExtensionStrings from '../ExtensionStrings/ExtensionStrings.ts'
 import * as GetExtensionActions from '../GetExtensionActions/GetExtensionActions.ts'
 import * as GetExtensionActionVirtualDom from '../GetExtensionActionVirtualDom/GetExtensionActionVirtualDom.ts'
 
 const manageButtonProps = {
-  ariaLabel: 'Extension settings',
+  ariaLabel: ExtensionStrings.extensionSettings(),
   childCount: 0,
   className: 'ExtensionListItemActionManage',
   onClick: DomEventListenerFunctions.HandleSettingsButtonClick,
-  title: 'Extension settings',
+  title: ExtensionStrings.extensionSettings(),
 }
 
 const manageActionsContainer: VirtualDomNode = {
@@ -30,7 +31,7 @@ export const getExtensionActionsVirtualDom = (
   if (status !== ExtensionStatus.NotInstalled && status !== ExtensionStatus.Installing && status !== ExtensionStatus.Uninstalling) {
     return [
       manageActionsContainer,
-      { ...manageButtonProps, ariaLabel: `Extension settings for ${id}`, name: String(index), type: VirtualDomElements.Button },
+      { ...manageButtonProps, ariaLabel: ExtensionStrings.extensionSettingsFor(id), name: String(index), type: VirtualDomElements.Button },
     ]
   }
   const actions = GetExtensionActions.getExtensionActions(builtin, disabled, status)

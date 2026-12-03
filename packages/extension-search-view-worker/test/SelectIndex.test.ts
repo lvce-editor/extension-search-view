@@ -2,10 +2,9 @@ import { expect, test } from '@jest/globals'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { selectIndex } from '../src/parts/SelectIndex/SelectIndex.ts'
 
-test('selectIndex sets focusedIndex to the provided index', () => {
+test.each([5, 0, 1000, -5])('selectIndex sets focusedIndex to %i', (index) => {
   const state = createDefaultState()
-  const result = selectIndex(state, 5)
-  expect(result.focusedIndex).toBe(5)
+  expect(selectIndex(state, index).focusedIndex).toBe(index)
 })
 
 test('selectIndex does not mutate the original state', () => {
@@ -79,24 +78,6 @@ test('selectIndex preserves all other state properties', () => {
   expect(result.width).toBe(width)
   expect(result.x).toBe(x)
   expect(result.y).toBe(y)
-})
-
-test('selectIndex handles index 0', () => {
-  const state = createDefaultState()
-  const result = selectIndex(state, 0)
-  expect(result.focusedIndex).toBe(0)
-})
-
-test('selectIndex handles large index values', () => {
-  const state = createDefaultState()
-  const result = selectIndex(state, 1000)
-  expect(result.focusedIndex).toBe(1000)
-})
-
-test('selectIndex handles negative index values', () => {
-  const state = createDefaultState()
-  const result = selectIndex(state, -5)
-  expect(result.focusedIndex).toBe(-5)
 })
 
 test('selectIndex returns a new state object', () => {

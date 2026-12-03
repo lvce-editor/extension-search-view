@@ -2,12 +2,13 @@ import { expect, test } from '@jest/globals'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import * as CreateDefaultState from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as HandleDisable from '../src/parts/HandleDisable/HandleDisable.ts'
+import { createExtension } from '../test-fixtures/CreateExtension.ts'
 
 test('handleDisable disables extension and updates status', async () => {
   using mockRpc = RendererWorker.registerMockRpc({
     'ExtensionManagement.disable'() {},
   })
-  const extension = { id: 'test-id' } as any
+  const extension = createExtension({ id: 'test-id' })
   const state = { ...CreateDefaultState.createDefaultState(), allExtensions: [extension], items: [extension] }
   const result = await HandleDisable.handleDisable(state, 'test-id')
   expect(mockRpc.invocations).toEqual([['ExtensionManagement.disable', 'test-id']])

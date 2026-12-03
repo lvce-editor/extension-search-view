@@ -12,6 +12,7 @@ export const test: Test = async ({ expect, ExtensionSearch, Locator }) => {
   // assert
   const items = Locator('.ExtensionSearchCompletionItem')
   const secondItem = items.nth(1)
-  await expect(items.first()).toHaveAttribute('aria-selected', 'false')
+  const firstItem = items.nth(0)
+  await expect(firstItem).toHaveAttribute('aria-selected', 'false')
   await expect(secondItem).toHaveAttribute('aria-selected', 'true')
 }

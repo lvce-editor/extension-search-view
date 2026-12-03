@@ -8,6 +8,6 @@ export const test: Test = async ({ expect, ExtensionSearch, Locator }) => {
   await ExtensionSearch.handleInput('@bti', 1, 4)
 
   // assert
-  const highlight = Locator('.ExtensionSearchCompletionHighlight').first()
+  const highlight = Locator('.ExtensionSearchCompletionHighlight').nth(0)
   await expect(highlight).toHaveCSS('font-weight', '700')
 }

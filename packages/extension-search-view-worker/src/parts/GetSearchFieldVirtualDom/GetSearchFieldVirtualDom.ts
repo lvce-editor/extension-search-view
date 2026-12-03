@@ -12,15 +12,19 @@ const searchFieldNode: VirtualDomNode = {
   type: VirtualDomElements.Div,
 }
 
+interface SearchFieldOptions {
+  readonly inputProperties?: Partial<VirtualDomNode>
+  readonly onBlur?: string | number
+  readonly onFocus?: string | number
+}
+
 export const getSearchFieldVirtualDom = (
   name: string,
   placeholder: string,
   onInput: string | number,
   insideButtons: readonly InputAction[],
   outsideButtons: readonly InputAction[],
-  onFocus: string | number = '',
-  onBlur: string | number = '',
-  inputProperties: Partial<VirtualDomNode> = {},
+  { inputProperties = {}, onBlur = '', onFocus = '' }: SearchFieldOptions = {},
 ): readonly VirtualDomNode[] => {
   // TODO avoid mutation
   const dom = [

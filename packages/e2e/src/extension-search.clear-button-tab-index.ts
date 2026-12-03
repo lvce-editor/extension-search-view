@@ -5,6 +5,6 @@ export const test: Test = async ({ expect, ExtensionSearch, Locator }) => {
   await ExtensionSearch.open()
 
   // assert
-  const clearButton = Locator('.SearchFieldButton').first()
+  const clearButton = Locator('.SearchFieldButton').nth(0)
   await expect(clearButton).toHaveAttribute('tabindex', '0')
 }

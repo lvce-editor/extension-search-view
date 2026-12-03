@@ -1,5 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
+// Requires the extensions view, extension host, and the extension data fixture used by this case.
 export const skip = 1
 
 export const test: Test = async ({ expect, ExtensionSearch, Locator }) => {
@@ -24,10 +25,4 @@ export const test: Test = async ({ expect, ExtensionSearch, Locator }) => {
   await expect(firstItem).toBeVisible()
   await expect(secondItem).toBeVisible()
   await expect(thirdItem).toBeVisible()
-
-  // Verify that the list has multiple items (extensions are sorted)
-  // @ts-ignore
-  const itemCount = await listItems.locator('.ExtensionListItem').count()
-  // @ts-ignore
-  expect(itemCount).toBeGreaterThan(0)
 }

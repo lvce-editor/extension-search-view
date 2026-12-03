@@ -41,3 +41,19 @@ export const SearchFieldButtons = 'SearchFieldButtons'
 export const SearchFieldContainer = 'SearchFieldContainer'
 export const SearchFieldDisabled = 'SearchFieldDisabled'
 export const Viewlet = 'Viewlet'
+
+export const FocusedCompletionItem = `${ExtensionSearchCompletionItem} ${ExtensionSearchCompletionItemFocused}`
+
+export const ExtensionInstallButton = `${ExtensionListItemActionInstall} ${ExtensionActionButton}`
+
+export const LinkedExtensionIcon = `${MaskIcon} MaskIconLinkExternal ${ExtensionListItemLinkedIcon}`
+
+export const FocusedListItems = `${ListItems} ${FocusOutline}`
+
+export const ExtensionsViewlet = `${Viewlet} ${Extensions}`
+
+export const ExtensionListViewlet = `${Viewlet} ${List}`
+
+export const DisabledSearchFieldButton = `${SearchFieldButton} ${SearchFieldButtonDisabled}`
+
+export const SmallScrollBar = `${ScrollBar} ${ScrollBarSmall}`

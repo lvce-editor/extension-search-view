@@ -1,4 +1,4 @@
-import { mergeClassNames, VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
+import { VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
 import type { VirtualDomNode } from '../VirtualDomNode/VirtualDomNode.ts'
 import type { VisibleItem } from '../VisibleItem/VisibleItem.ts'
 import * as AriaRoles from '../AriaRoles/AriaRoles.ts'
@@ -8,10 +8,8 @@ import * as ExtensionStrings from '../ExtensionStrings/ExtensionStrings.ts'
 import * as GetExtensionsListItemVirtualDom from '../GetExtensionsListItemVirtualDom/GetExtensionsListItemVirtualDom.ts'
 import * as TabIndex from '../TabIndex/TabIndex.ts'
 
-const focusOutlineClassName = mergeClassNames(ClassNames.ListItems, ClassNames.FocusOutline)
-
 const getListClassName = (focusOutline: boolean): string => {
-  const className = focusOutline ? focusOutlineClassName : ClassNames.ListItems
+  const className = focusOutline ? ClassNames.FocusedListItems : ClassNames.ListItems
   return className
 }
 

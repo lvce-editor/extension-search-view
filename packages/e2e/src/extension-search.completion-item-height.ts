@@ -8,6 +8,6 @@ export const test: Test = async ({ expect, ExtensionSearch, Locator }) => {
   await ExtensionSearch.handleInput('@', 1, 1)
 
   // assert
-  const item = Locator('.ExtensionSearchCompletionItem').first()
+  const item = Locator('.ExtensionSearchCompletionItem').nth(0)
   await expect(item).toHaveCSS('min-height', '20px')
 }

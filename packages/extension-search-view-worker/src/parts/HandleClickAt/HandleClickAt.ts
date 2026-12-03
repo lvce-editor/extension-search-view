@@ -8,10 +8,7 @@ export const handleClickAt = async (state: State, button: number, eventX: number
   if (name.startsWith('@')) {
     return handleCompletionPointerDown(state, name)
   }
-  if (name) {
-    return state
-  }
-  if (button !== MouseEventType.LeftClick) {
+  if (name || button !== MouseEventType.LeftClick) {
     return state
   }
   const { deltaY, headerHeight, itemHeight, x, y } = state

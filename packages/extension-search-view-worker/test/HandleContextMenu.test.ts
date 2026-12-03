@@ -97,7 +97,11 @@ test('handleContextMenu includes builtin status', async () => {
   ])
 })
 
-test('handleContextMenu returns state unchanged for negative index', async () => {
+test.each([
+  { name: 'handleContextMenu returns state unchanged for negative index', value: 50 },
+  { name: 'handleContextMenu returns state unchanged for index greater than items length', value: 300 },
+  { name: 'handleContextMenu returns state unchanged for index equal to items length', value: 200 },
+] as const)('$name', async ({ value }) => {
   const state: State = {
     ...createDefaultState(),
     deltaY: 0,
@@ -111,45 +115,7 @@ test('handleContextMenu returns state unchanged for negative index', async () =>
   using mockRpc = RendererWorker.registerMockRpc({
     'ContextMenu.show2'() {},
   })
-  const result = await HandleContextMenu.handleContextMenu(state, 0, 100, 50)
-  expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([])
-})
-
-test('handleContextMenu returns state unchanged for index greater than items length', async () => {
-  const state: State = {
-    ...createDefaultState(),
-    deltaY: 0,
-    headerHeight: 0,
-    itemHeight: 20,
-    items: Array.from({ length: 5 }, () => ({ ...extension })),
-    uid: 123,
-    x: 50,
-    y: 100,
-  }
-  using mockRpc = RendererWorker.registerMockRpc({
-    'ContextMenu.show2'() {},
-  })
-  const result = await HandleContextMenu.handleContextMenu(state, 0, 100, 300)
-  expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([])
-})
-
-test('handleContextMenu returns state unchanged for index equal to items length', async () => {
-  const state: State = {
-    ...createDefaultState(),
-    deltaY: 0,
-    headerHeight: 0,
-    itemHeight: 20,
-    items: Array.from({ length: 5 }, () => ({ ...extension })),
-    uid: 123,
-    x: 50,
-    y: 100,
-  }
-  using mockRpc = RendererWorker.registerMockRpc({
-    'ContextMenu.show2'() {},
-  })
-  const result = await HandleContextMenu.handleContextMenu(state, 0, 100, 200)
+  const result = await HandleContextMenu.handleContextMenu(state, 0, 100, value)
   expect(result).toBe(state)
   expect(mockRpc.invocations).toEqual([])
 })

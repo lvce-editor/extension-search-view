@@ -47,28 +47,75 @@ test('does not match regular extensions for @linked', () => {
   expect(matchesParsedValue(extension, parsedValue)).toBe(false)
 })
 
-test('matches extension by name', () => {
-  const extension = createExtension('Test Extension', 'test-extension')
-  const parsedValue = createParsedValue('test')
-  expect(matchesParsedValue(extension, parsedValue)).toBe(true)
-})
-
-test('matches extension by id', () => {
-  const extension = createExtension('Test Extension', 'test-extension')
-  const parsedValue = createParsedValue('extension')
-  expect(matchesParsedValue(extension, parsedValue)).toBe(true)
-})
-
-test('does not match when query is not found in name or id', () => {
-  const extension = createExtension('Test Extension', 'test-extension')
-  const parsedValue = createParsedValue('xyz')
-  expect(matchesParsedValue(extension, parsedValue)).toBe(false)
-})
-
-test('case insensitive matching', () => {
-  const extension = createExtension('Test Extension', 'test-extension')
-  const parsedValue = createParsedValue('TEST')
-  expect(matchesParsedValue(extension, parsedValue)).toBe(false)
+test.each([
+  { description: 'matches extension by name', expected: true, id: 'test-extension', name: 'Test Extension', query: 'test' },
+  { description: 'matches extension by id', expected: true, id: 'test-extension', name: 'Test Extension', query: 'extension' },
+  {
+    description: 'does not match when query is not found in name or id',
+    expected: false,
+    id: 'test-extension',
+    name: 'Test Extension',
+    query: 'xyz',
+  },
+  { description: 'case insensitive matching', expected: false, id: 'test-extension', name: 'Test Extension', query: 'TEST' },
+  {
+    description: 'matches partial name in middle of name',
+    expected: true,
+    id: 'my-awesome-extension',
+    name: 'My Awesome Extension',
+    query: 'awesome',
+  },
+  {
+    description: 'matches partial id in middle of id when extension has no name',
+    expected: true,
+    id: 'my-awesome-extension',
+    name: '',
+    query: 'awesome',
+  },
+  { description: 'matches query at start of name', expected: true, id: 'test-extension', name: 'Test Extension', query: 'test' },
+  { description: 'matches query at end of name', expected: true, id: 'test-extension', name: 'Test Extension', query: 'extension' },
+  { description: 'matches query at start of id', expected: true, id: 'test-extension', name: 'Test Extension', query: 'test' },
+  { description: 'matches query at end of id', expected: true, id: 'test-extension', name: 'Test Extension', query: 'extension' },
+  { description: 'matches empty query string', expected: true, id: 'test-extension', name: 'Test Extension', query: '' },
+  { description: 'matches extension with special characters in name', expected: true, id: 'test-extension', name: 'Test & Extension', query: '&' },
+  {
+    description: 'matches extension with special characters in id when extension has no name',
+    expected: true,
+    id: 'test-extension-v2',
+    name: '',
+    query: 'v2',
+  },
+  {
+    description: 'matches multiple words in extension name',
+    expected: true,
+    id: 'vscode-extension',
+    name: 'Visual Studio Code Extension',
+    query: 'studio',
+  },
+  { description: 'matches full name', expected: true, id: 'test-extension', name: 'Test Extension', query: 'test extension' },
+  { description: 'matches full id when extension has no name', expected: true, id: 'test-extension', name: '', query: 'test-extension' },
+  { description: 'does not match when query is longer than name', expected: false, id: 'test', name: 'Test', query: 'test-extension' },
+  { description: 'does not match when query is longer than id', expected: false, id: 'test', name: 'Test Extension', query: 'test-extension' },
+  { description: 'matches with numbers in name', expected: true, id: 'extension-2024', name: 'Extension 2024', query: '2024' },
+  { description: 'matches with numbers in id when extension has no name', expected: true, id: 'extension-2024', name: '', query: '2024' },
+  {
+    description: 'case insensitive matching with lowercase query and uppercase name',
+    expected: true,
+    id: 'test-extension',
+    name: 'TEST EXTENSION',
+    query: 'test',
+  },
+  {
+    description: 'case insensitive matching with uppercase query and lowercase name',
+    expected: true,
+    id: 'test-extension',
+    name: 'test extension',
+    query: 'test',
+  },
+  { description: 'case insensitive matching with mixed case', expected: true, id: 'Test-Extension', name: 'Test Extension', query: 'test' },
+] as const)('$description', ({ expected, id, name, query }) => {
+  const extension = createExtension(name, id)
+  expect(matchesParsedValue(extension, createParsedValue(query))).toBe(expected)
 })
 
 test('exact id match when parsedValue.id is set', () => {
@@ -101,64 +148,6 @@ test('exact id match fails when ids do not match', () => {
     sort: 'name',
   }
   expect(matchesParsedValue(extension, parsedValue)).toBe(false)
-})
-
-test('matches partial name in middle of name', () => {
-  const extension = createExtension('My Awesome Extension', 'my-awesome-extension')
-  const parsedValue = createParsedValue('awesome')
-  expect(matchesParsedValue(extension, parsedValue)).toBe(true)
-})
-
-test('matches partial id in middle of id when extension has no name', () => {
-  const extension: ExtensionListItem = {
-    builtin: false,
-    categories: [],
-    description: 'test-description',
-    disabled: false,
-    downloadCount: 'n/a',
-    icon: 'test-icon',
-    id: 'my-awesome-extension',
-    linked: false,
-    name: '',
-    publisher: 'test-publisher',
-    rating: 'n/a',
-    size: 1000,
-    status: '',
-    updatedDate: 1_000_000,
-    uri: 'test-uri',
-  }
-  const parsedValue = createParsedValue('awesome')
-  expect(matchesParsedValue(extension, parsedValue)).toBe(true)
-})
-
-test('matches query at start of name', () => {
-  const extension = createExtension('Test Extension', 'test-extension')
-  const parsedValue = createParsedValue('test')
-  expect(matchesParsedValue(extension, parsedValue)).toBe(true)
-})
-
-test('matches query at end of name', () => {
-  const extension = createExtension('Test Extension', 'test-extension')
-  const parsedValue = createParsedValue('extension')
-  expect(matchesParsedValue(extension, parsedValue)).toBe(true)
-})
-
-test('matches query at start of id', () => {
-  const extension = createExtension('Test Extension', 'test-extension')
-  const parsedValue = createParsedValue('test')
-  expect(matchesParsedValue(extension, parsedValue)).toBe(true)
-})
-
-test('matches query at end of id', () => {
-  const extension = createExtension('Test Extension', 'test-extension')
-  const parsedValue = createParsedValue('extension')
-  expect(matchesParsedValue(extension, parsedValue)).toBe(true)
-})
-
-test('matches empty query string', () => {
-  const extension = createExtension('Test Extension', 'test-extension')
-  const parsedValue = createParsedValue('')
-  expect(matchesParsedValue(extension, parsedValue)).toBe(true)
 })
 
 test('disabled filter matches disabled extension', () => {
@@ -243,126 +232,6 @@ test('disabled status overrides enabled manifest flag', () => {
   expect(matchesParsedValue(extension, parsedValue)).toBe(true)
 })
 
-test('matches extension with special characters in name', () => {
-  const extension = createExtension('Test & Extension', 'test-extension')
-  const parsedValue = createParsedValue('&')
-  expect(matchesParsedValue(extension, parsedValue)).toBe(true)
-})
-
-test('matches extension with special characters in id when extension has no name', () => {
-  const extension: ExtensionListItem = {
-    builtin: false,
-    categories: [],
-    description: 'test-description',
-    disabled: false,
-    downloadCount: 'n/a',
-    icon: 'test-icon',
-    id: 'test-extension-v2',
-    linked: false,
-    name: '',
-    publisher: 'test-publisher',
-    rating: 'n/a',
-    size: 1000,
-    status: '',
-    updatedDate: 1_000_000,
-    uri: 'test-uri',
-  }
-  const parsedValue = createParsedValue('v2')
-  expect(matchesParsedValue(extension, parsedValue)).toBe(true)
-})
-
-test('matches multiple words in extension name', () => {
-  const extension = createExtension('Visual Studio Code Extension', 'vscode-extension')
-  const parsedValue = createParsedValue('studio')
-  expect(matchesParsedValue(extension, parsedValue)).toBe(true)
-})
-
-test('matches full name', () => {
-  const extension = createExtension('Test Extension', 'test-extension')
-  const parsedValue = createParsedValue('test extension')
-  expect(matchesParsedValue(extension, parsedValue)).toBe(true)
-})
-
-test('matches full id when extension has no name', () => {
-  const extension: ExtensionListItem = {
-    builtin: false,
-    categories: [],
-    description: 'test-description',
-    disabled: false,
-    downloadCount: 'n/a',
-    icon: 'test-icon',
-    id: 'test-extension',
-    linked: false,
-    name: '',
-    publisher: 'test-publisher',
-    rating: 'n/a',
-    size: 1000,
-    status: '',
-    updatedDate: 1_000_000,
-    uri: 'test-uri',
-  }
-  const parsedValue = createParsedValue('test-extension')
-  expect(matchesParsedValue(extension, parsedValue)).toBe(true)
-})
-
-test('does not match when query is longer than name', () => {
-  const extension = createExtension('Test', 'test')
-  const parsedValue = createParsedValue('test-extension')
-  expect(matchesParsedValue(extension, parsedValue)).toBe(false)
-})
-
-test('does not match when query is longer than id', () => {
-  const extension = createExtension('Test Extension', 'test')
-  const parsedValue = createParsedValue('test-extension')
-  expect(matchesParsedValue(extension, parsedValue)).toBe(false)
-})
-
-test('matches with numbers in name', () => {
-  const extension = createExtension('Extension 2024', 'extension-2024')
-  const parsedValue = createParsedValue('2024')
-  expect(matchesParsedValue(extension, parsedValue)).toBe(true)
-})
-
-test('matches with numbers in id when extension has no name', () => {
-  const extension: ExtensionListItem = {
-    builtin: false,
-    categories: [],
-    description: 'test-description',
-    disabled: false,
-    downloadCount: 'n/a',
-    icon: 'test-icon',
-    id: 'extension-2024',
-    linked: false,
-    name: '',
-    publisher: 'test-publisher',
-    rating: 'n/a',
-    size: 1000,
-    status: '',
-    updatedDate: 1_000_000,
-    uri: 'test-uri',
-  }
-  const parsedValue = createParsedValue('2024')
-  expect(matchesParsedValue(extension, parsedValue)).toBe(true)
-})
-
-test('case insensitive matching with lowercase query and uppercase name', () => {
-  const extension = createExtension('TEST EXTENSION', 'test-extension')
-  const parsedValue = createParsedValue('test')
-  expect(matchesParsedValue(extension, parsedValue)).toBe(true)
-})
-
-test('case insensitive matching with uppercase query and lowercase name', () => {
-  const extension = createExtension('test extension', 'test-extension')
-  const parsedValue = createParsedValue('test')
-  expect(matchesParsedValue(extension, parsedValue)).toBe(true)
-})
-
-test('case insensitive matching with mixed case', () => {
-  const extension = createExtension('Test Extension', 'Test-Extension')
-  const parsedValue = createParsedValue('test')
-  expect(matchesParsedValue(extension, parsedValue)).toBe(true)
-})
-
 test('when parsedValue.id is set, exact match takes precedence over query', () => {
   const extension = createExtension('Different Name', 'target-id')
   const parsedValue: ParsedExtensionSearchValue = {
@@ -395,54 +264,18 @@ test('when parsedValue.id is set but does not match, returns false even if query
   expect(matchesParsedValue(extension, parsedValue)).toBe(false)
 })
 
-test('category - match when category matches', () => {
+test.each([
+  { name: 'category - match when category matches', value: 'Themes', value2: 'Themes' },
+  { name: 'category - match is case insensitive', value: 'Themes', value2: 'themes' },
+  { name: 'category - match with uppercase category in extension', value: 'THEMES', value2: 'themes' },
+] as const)('$name', ({ value, value2 }) => {
   const extension: ExtensionListItem = {
     ...createExtension('Test Extension', 'test-extension'),
-    categories: ['Themes'],
+    categories: [value],
   }
   const parsedValue: ParsedExtensionSearchValue = {
     builtin: false,
-    category: 'Themes',
-    disabled: false,
-    enabled: true,
-    id: '',
-    installed: false,
-    isLocal: false,
-    outdated: false,
-    query: 'test',
-    sort: 'name',
-  }
-  expect(matchesParsedValue(extension, parsedValue)).toBe(true)
-})
-
-test('category - match is case insensitive', () => {
-  const extension: ExtensionListItem = {
-    ...createExtension('Test Extension', 'test-extension'),
-    categories: ['Themes'],
-  }
-  const parsedValue: ParsedExtensionSearchValue = {
-    builtin: false,
-    category: 'themes',
-    disabled: false,
-    enabled: true,
-    id: '',
-    installed: false,
-    isLocal: false,
-    outdated: false,
-    query: 'test',
-    sort: 'name',
-  }
-  expect(matchesParsedValue(extension, parsedValue)).toBe(true)
-})
-
-test('category - match with uppercase category in extension', () => {
-  const extension: ExtensionListItem = {
-    ...createExtension('Test Extension', 'test-extension'),
-    categories: ['THEMES'],
-  }
-  const parsedValue: ParsedExtensionSearchValue = {
-    builtin: false,
-    category: 'themes',
+    category: value2,
     disabled: false,
     enabled: true,
     id: '',

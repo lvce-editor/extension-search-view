@@ -4,7 +4,7 @@ export const getPublisher = (extension: unknown): string => {
   if (extension === null || typeof extension !== 'object' || !('id' in extension) || typeof extension.id !== 'string') {
     return 'n/a'
   }
-  const match = extension.id.match(RE_PUBLISHER)
+  const match = RE_PUBLISHER.exec(extension.id)
   if (!match) {
     return 'n/a'
   }

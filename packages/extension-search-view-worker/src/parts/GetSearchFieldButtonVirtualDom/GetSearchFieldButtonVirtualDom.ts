@@ -5,13 +5,11 @@ import * as ClassNames from '../ClassNames/ClassNames.ts'
 import * as MergeClassNames from '../MergeClassNames/MergeClassNames.ts'
 import * as TabIndex from '../TabIndex/TabIndex.ts'
 
-const disabledClassName = MergeClassNames.mergeClassNames(ClassNames.SearchFieldButton, ClassNames.SearchFieldButtonDisabled)
-
 const getClassName = (enabled: boolean): string => {
   if (enabled) {
     return ClassNames.SearchFieldButton
   }
-  return disabledClassName
+  return ClassNames.DisabledSearchFieldButton
 }
 
 export const getSearchFieldButtonVirtualDom = (button: InputAction): readonly VirtualDomNode[] => {

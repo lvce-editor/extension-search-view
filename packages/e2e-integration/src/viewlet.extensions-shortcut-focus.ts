@@ -16,7 +16,7 @@ const waitFor = async (assertion: () => Promise<void>): Promise<void> => {
   }
 }
 
-export const test: Test = async ({ Command, expect, FileSystem, KeyBoard, Locator, Main, SideBar, Workspace }) => {
+export const test: Test = async ({ expect, FileSystem, KeyBoard, Locator, Main, SideBar, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const fileUri = `${tmpDir}/file.txt`
   await FileSystem.writeFile(fileUri, '')
@@ -33,7 +33,7 @@ export const test: Test = async ({ Command, expect, FileSystem, KeyBoard, Locato
   await extensionsInput.type('atom')
   await expect(extensionsInput).toHaveValue('atom')
 
-  await Command.execute('Main.focus')
+  await Main.openInput({ editorInput: { forceText: true, type: 'editor', uri: fileUri }, focus: true })
   await expect(editorInput).toBeFocused()
   await KeyBoard.press('Control+Shift+X')
   await waitFor(() => expect(extensionsInput).toBeFocused())

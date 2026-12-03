@@ -1,5 +1,6 @@
 import { expect, test } from '@jest/globals'
 import { VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
+import type { InputAction } from '../src/parts/InputAction/InputAction.ts'
 import * as AriaRoles from '../src/parts/AriaRoles/AriaRoles.ts'
 import * as ClassNames from '../src/parts/ClassNames/ClassNames.ts'
 import * as GetSearchFieldVirtualDom from '../src/parts/GetSearchFieldVirtualDom/GetSearchFieldVirtualDom.ts'
@@ -37,7 +38,7 @@ test('creates basic search field virtual dom', () => {
 })
 
 test('creates search field with inside buttons', () => {
-  const insideButtons: readonly any[] = [{ id: 'button1' }]
+  const insideButtons: readonly InputAction[] = [{ enabled: true, icon: 'icon', onClick: 'button1', title: 'Search', type: 0 }]
   const result = GetSearchFieldVirtualDom.getSearchFieldVirtualDom('search', 'Search...', 'onInput()', insideButtons, [])
 
   expect(result[0]).toEqual({
@@ -69,7 +70,7 @@ test('creates search field with inside buttons', () => {
 })
 
 test('creates search field with outside buttons', () => {
-  const outsideButtons: readonly any[] = [{ id: 'button1' }]
+  const outsideButtons: readonly InputAction[] = [{ enabled: true, icon: 'icon', onClick: 'button1', title: 'Search', type: 0 }]
   const result = GetSearchFieldVirtualDom.getSearchFieldVirtualDom('search', 'Search...', 'onInput()', [], outsideButtons)
 
   expect(result[0]).toEqual({

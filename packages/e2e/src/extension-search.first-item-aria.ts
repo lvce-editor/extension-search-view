@@ -8,7 +8,7 @@ export const test: Test = async ({ expect, ExtensionSearch, Locator }) => {
   await ExtensionSearch.handleInput('@category:"themes"')
 
   // assert
-  const firstItem = Locator('.ExtensionListItem').first()
+  const firstItem = Locator('.ExtensionListItem').nth(0)
   await expect(firstItem).toHaveAttribute('aria-posinset', '1')
   await expect(firstItem).toHaveAttribute('aria-setsize', '2')
 }

@@ -15,40 +15,25 @@ test('returns CSS with correct scrollbar thumb height and position', () => {
   expect(result).toContain('translate: 0 50px;')
 })
 
-test('returns CSS with correct list items translate', () => {
+test.each([
+  { expected: 'margin-top: -15px;', name: 'returns CSS with correct list items translate', value: 45, value2: 50 },
+  {
+    expected: 'margin-top: 0px;',
+    name: 'returns CSS with correct list items translate when deltaY is multiple of itemHeight',
+    value: 60,
+    value2: 50,
+  },
+  { expected: 'translate: 0 51px;', name: 'returns CSS with rounded scrollBarY', value: 0, value2: 50.7 },
+] as const)('$name', ({ expected, value, value2 }) => {
   const state = {
     ...createDefaultState(),
-    deltaY: 45,
+    deltaY: value,
     itemHeight: 30,
     scrollBarHeight: 100,
-    scrollBarY: 50,
+    scrollBarY: value2,
   }
   const result = GetCss.getCss(state)
-  expect(result).toContain('margin-top: -15px;')
-})
-
-test('returns CSS with correct list items translate when deltaY is multiple of itemHeight', () => {
-  const state = {
-    ...createDefaultState(),
-    deltaY: 60,
-    itemHeight: 30,
-    scrollBarHeight: 100,
-    scrollBarY: 50,
-  }
-  const result = GetCss.getCss(state)
-  expect(result).toContain('margin-top: 0px;')
-})
-
-test('returns CSS with rounded scrollBarY', () => {
-  const state = {
-    ...createDefaultState(),
-    deltaY: 0,
-    itemHeight: 30,
-    scrollBarHeight: 100,
-    scrollBarY: 50.7,
-  }
-  const result = GetCss.getCss(state)
-  expect(result).toContain('translate: 0 51px;')
+  expect(result).toContain(expected)
 })
 
 test('returns CSS with negative scrollBarY', () => {

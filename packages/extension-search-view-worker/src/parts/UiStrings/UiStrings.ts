@@ -43,3 +43,8 @@ export const SortBy = 'Sort By'
 export const Size = 'Size'
 
 export const ShowRunningExtensions = 'Show Running Extensions'
+
+export const ExtensionSearchCompletions = 'Extension search completions'
+export const ExtensionSettings = 'Extension settings'
+export const ExtensionSettingsFor = 'Extension settings for {PH1}'
+export const ExtensionIsLinked = 'Extension is linked'
