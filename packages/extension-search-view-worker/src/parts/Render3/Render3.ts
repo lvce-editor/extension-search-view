@@ -20,6 +20,9 @@ export const render3 = async (uid: number, diffResult: readonly number[]): Promi
   }
   const rendererWorkerCommands = commands.filter(isRendererWorkerCommand)
   const rendererProcessCommands = commands.filter((command) => !isRendererWorkerCommand(command))
+  if (rendererProcessCommands.length === 0) {
+    return rendererWorkerCommands
+  }
   const transactionId = await RendererProcess.invoke('Viewlet.queueCommands', uid, rendererProcessCommands)
   return [...rendererWorkerCommands, ['Viewlet.commitPending', uid, transactionId]]
 }

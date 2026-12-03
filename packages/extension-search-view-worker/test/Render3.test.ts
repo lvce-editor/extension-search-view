@@ -83,6 +83,19 @@ test('queues DOM updates and returns the parent title to the renderer worker', a
   ])
 })
 
+test('skips queueCommands when there are no renderer commands', async () => {
+  const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[]) => 19)
+  RendererProcess.set(createMockRpc({ commandMap: { 'Viewlet.queueCommands': queueCommands } }))
+  const uid = 8
+  const state = { ...createDefaultState(), uid }
+  ExtensionSearchViewStates.set(uid, state, state)
+
+  const result = await Render3.render3(uid, [])
+
+  expect(queueCommands).not.toHaveBeenCalled()
+  expect(result).toEqual([])
+})
+
 test('leaves focus context management with the renderer worker', async () => {
   const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[]) => 23)
   RendererProcess.set(createMockRpc({ commandMap: { 'Viewlet.queueCommands': queueCommands } }))
