@@ -1,5 +1,6 @@
 import { expect, jest, test } from '@jest/globals'
 import { createMockRpc } from '@lvce-editor/rpc'
+import { RendererProcess } from '@lvce-editor/rpc-registry'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as Diff2 from '../src/parts/Diff2/Diff2.ts'
 import * as DiffType from '../src/parts/DiffType/DiffType.ts'
@@ -7,7 +8,6 @@ import * as ExtensionSearchViewStates from '../src/parts/ExtensionSearchViewStat
 import * as FocusId from '../src/parts/FocusId/FocusId.ts'
 import * as InputSource from '../src/parts/InputSource/InputSource.ts'
 import * as Render3 from '../src/parts/Render3/Render3.ts'
-import * as RendererProcess from '../src/parts/RendererProcess/RendererProcess.ts'
 import * as WhenExpression from '../src/parts/WhenExpression/WhenExpression.ts'
 
 test('returns empty array when diffResult is empty', async () => {
