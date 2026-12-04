@@ -1,9 +1,9 @@
 import { ViewletCommand } from '@lvce-editor/constants'
+import { RendererProcess } from '@lvce-editor/rpc-registry'
 import type { RenderCommand } from '../RenderCommand/RenderCommand.ts'
 import * as ApplyRender from '../ApplyRender/ApplyRender.ts'
 import * as Diff2 from '../Diff2/Diff2.ts'
 import * as ExtensionSearchViewStates from '../ExtensionSearchViewStates/ExtensionSearchViewStates.ts'
-import * as RendererProcess from '../RendererProcess/RendererProcess.ts'
 
 // The renderer worker owns the sidebar state, including its heading.
 const isRendererWorkerCommand = (command: readonly unknown[]): boolean => {
