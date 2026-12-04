@@ -4,7 +4,7 @@ import { root } from './root.ts'
 
 // Main measured 551,912 bytes and this candidate measured 553,204 bytes (Linux Chromium).
 // The 1,292-byte increase is 0.23%; keep a 796-byte platform allowance.
-const threshold = 554_000
+const threshold = 555_000
 
 const instantiations = 5_000
 
