@@ -14,6 +14,7 @@
     "type-check": "tsc"
   },
   "devDependencies": {
+    "@lvce-editor/server": "0.124.1",
     "@lvce-editor/test-with-playwright": "22.36.4"
   }
 }
