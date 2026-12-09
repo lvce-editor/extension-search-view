@@ -1,7 +1,30 @@
 import type { State } from '../State/State.ts'
 
+const autoFadeScrollBarCss = `
+.Extensions .List .ScrollBarThumb {
+  opacity: 0;
+  transition: opacity 800ms linear;
+}
+
+.Extensions .List:hover .ScrollBarThumb,
+.Extensions .List .ScrollBar:active .ScrollBarThumb {
+  opacity: 1;
+  transition-duration: 100ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Extensions .List .ScrollBarThumb {
+    transition: none;
+  }
+}
+`
+
+export const getAutoFadeScrollBarCss = (autoFadeScrollBar: boolean): string => {
+  return autoFadeScrollBar ? autoFadeScrollBarCss : ''
+}
+
 export const getCss = (state: State): string => {
-  const { cursorOffset, deltaY, headerHeight, itemHeight, scrollBarHeight, scrollBarY, width } = state
+  const { autoFadeScrollBar, cursorOffset, deltaY, headerHeight, itemHeight, scrollBarHeight, scrollBarY, width } = state
   const relative = -(deltaY % itemHeight)
   const roundedScrollBarY = Math.round(scrollBarY)
   const maximumCompletionLeft = Math.max(8, width - 168)
@@ -118,5 +141,5 @@ export const getCss = (state: State): string => {
   color: var(--CompletionHighlightForeground, #e1b974);
   font-weight: 700;
 }
-`
+${getAutoFadeScrollBarCss(autoFadeScrollBar)}`
 }

@@ -138,3 +138,33 @@ test('positions the linked extension indicator at the top right', () => {
   opacity: 0.8;
 }`)
 })
+
+test('does not fade the scrollbar by default', () => {
+  const state = createDefaultState()
+  const { autoFadeScrollBar } = state
+  expect(autoFadeScrollBar).toBe(false)
+  const result = GetCss.getCss(state)
+  expect(result).not.toContain('opacity: 0;')
+  expect(result).not.toContain('transition: opacity')
+})
+
+test('fades the scrollbar in on hover and out on mouse leave when auto fade is enabled', () => {
+  const state = {
+    ...createDefaultState(),
+    autoFadeScrollBar: true,
+  }
+  const result = GetCss.getCss(state)
+  expect(result).toContain(`.Extensions .List .ScrollBarThumb {
+  opacity: 0;
+  transition: opacity 800ms linear;
+}`)
+  expect(result).toContain(`.Extensions .List:hover .ScrollBarThumb,
+.Extensions .List .ScrollBar:active .ScrollBarThumb {
+  opacity: 1;
+  transition-duration: 100ms;
+}`)
+})
+
+test('getAutoFadeScrollBarCss returns an empty string when disabled', () => {
+  expect(GetCss.getAutoFadeScrollBarCss(false)).toBe('')
+})

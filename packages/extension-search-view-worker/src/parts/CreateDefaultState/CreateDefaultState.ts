@@ -4,6 +4,7 @@ export const createDefaultState = (): State => {
   return {
     allExtensions: [],
     assetDir: '',
+    autoFadeScrollBar: false,
     completionFocusedIndex: 0,
     completionItems: [],
     cursorOffset: 0,
