@@ -95,3 +95,12 @@ test('isEqual returns true when only non-CSS properties differ', () => {
   }
   expect(DiffCss.isEqual(oldState, newState)).toBe(true)
 })
+
+test('isEqual returns false when autoFadeScrollBar differs', () => {
+  const oldState = createDefaultState()
+  const newState = {
+    ...createDefaultState(),
+    autoFadeScrollBar: true,
+  }
+  expect(DiffCss.isEqual(oldState, newState)).toBe(false)
+})

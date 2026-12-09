@@ -10,3 +10,6 @@ export const set = (...args: Readonly<Parameters<typeof RendererWorker.set>>): R
 
 export const setFocus = (...args: Readonly<Parameters<typeof RendererWorker.setFocus>>): ReturnType<typeof RendererWorker.setFocus> =>
   RendererWorker.setFocus(...args)
+
+export const getPreference = (...args: Readonly<Parameters<typeof RendererWorker.getPreference>>): ReturnType<typeof RendererWorker.getPreference> =>
+  RendererWorker.getPreference(...args)

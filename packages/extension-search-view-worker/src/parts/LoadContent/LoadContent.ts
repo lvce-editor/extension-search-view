@@ -2,6 +2,7 @@ import type { AsyncCommandContext } from '@lvce-editor/viewlet-registry'
 import type { State } from '../State/State.ts'
 import * as ExtensionLoading from '../ExtensionLoading/ExtensionLoading.ts'
 import * as GetAllExtensions from '../GetAllExtensions/GetAllExtensions.ts'
+import * as GetAutoFadeScrollBar from '../GetAutoFadeScrollBar/GetAutoFadeScrollBar.ts'
 import * as GetViewletSize from '../GetViewletSize/GetViewletSize.ts'
 import * as HandleChange from '../HandleChange/HandleChange.ts'
 import * as HandleInput from '../HandleInput/HandleInput.ts'
@@ -17,6 +18,7 @@ export const loadContentWithContext = async (context: AsyncCommandContext<State>
     const { deltaY, searchValue: restoredSearchValue } = RestoreState.restoreState(savedState)
     const size = GetViewletSize.getViewletSize(width)
     const scrollSensitivity = 1
+    const autoFadeScrollBar = await GetAutoFadeScrollBar.getAutoFadeScrollBar()
     await context.updateState((state) => {
       const { initial } = state
       if (!initial) {
@@ -24,6 +26,7 @@ export const loadContentWithContext = async (context: AsyncCommandContext<State>
       }
       return {
         ...state,
+        autoFadeScrollBar,
         deltaY,
         initial: false,
         inputSource: InputSource.Script,
@@ -52,10 +55,12 @@ export const loadContent = async (state: State, savedState: unknown): Promise<St
   const size = GetViewletSize.getViewletSize(width)
   const normalized = NormalizeExtensions.normalizeExtensions(allExtensions, platform, assetDir)
   const scrollSensitivity = 1
+  const autoFadeScrollBar = await GetAutoFadeScrollBar.getAutoFadeScrollBar()
   const updatedState = await HandleInput.handleInput(
     {
       ...state,
       allExtensions: normalized,
+      autoFadeScrollBar,
       deltaY,
       initial: false,
       inputSource: InputSource.Script,

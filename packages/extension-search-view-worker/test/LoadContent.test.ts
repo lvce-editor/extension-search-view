@@ -1,5 +1,5 @@
 import { afterEach, expect, test } from '@jest/globals'
-import { ExtensionManagementWorker } from '@lvce-editor/rpc-registry'
+import { ExtensionManagementWorker, RendererWorker } from '@lvce-editor/rpc-registry'
 import type { State } from '../src/parts/State/State.ts'
 import { clearSearchResultsWithContext } from '../src/parts/ClearSearchResults/ClearSearchResults.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
@@ -334,4 +334,79 @@ test('loadContent does not restore saved search after clear while extensions are
   expect(newState.searchValue).toBe('')
   expect(newState.allExtensions).toHaveLength(1)
   expect(mockRpc.invocations).toEqual([['Extensions.getAllExtensions', '', Remote]])
+})
+
+test('loadContent enables auto fading scrollbar from preference', async () => {
+  using extensionManagementRpc = ExtensionManagementWorker.registerMockRpc({
+    'Extensions.getAllExtensions'() {
+      return mockExtensions
+    },
+  })
+  using rendererRpc = RendererWorker.registerMockRpc({
+    'Preferences.get'() {
+      return true
+    },
+  })
+  const state: State = {
+    ...createDefaultState(),
+    platform: Remote,
+    width: 500,
+  }
+  const result = await loadContent(state, null)
+  expect(result.autoFadeScrollBar).toBe(true)
+  expect(rendererRpc.invocations).toEqual([['Preferences.get', 'extensions.autoFadeScrollBar']])
+  expect(extensionManagementRpc.invocations).toHaveLength(1)
+})
+
+test('loadContent keeps scrollbar visible when auto fade preference is not set', async () => {
+  using extensionManagementRpc = ExtensionManagementWorker.registerMockRpc({
+    'Extensions.getAllExtensions'() {
+      return mockExtensions
+    },
+  })
+  using rendererRpc = RendererWorker.registerMockRpc({
+    'Preferences.get'() {
+      return undefined
+    },
+  })
+  const state: State = {
+    ...createDefaultState(),
+    platform: Remote,
+    width: 500,
+  }
+  const result = await loadContent(state, null)
+  expect(result.autoFadeScrollBar).toBe(false)
+  expect(rendererRpc.invocations).toEqual([['Preferences.get', 'extensions.autoFadeScrollBar']])
+  expect(extensionManagementRpc.invocations).toHaveLength(1)
+})
+
+test('loadContentWithContext enables auto fading scrollbar from preference', async () => {
+  using extensionManagementRpc = ExtensionManagementWorker.registerMockRpc({
+    'Extensions.getAllExtensions'() {
+      return mockExtensions
+    },
+  })
+  using rendererRpc = RendererWorker.registerMockRpc({
+    'Preferences.get'() {
+      return true
+    },
+  })
+  const state: State = {
+    ...createDefaultState(),
+    initial: true,
+    platform: Remote,
+    uid: 43,
+    width: 500,
+  }
+  const { uid } = state
+  ExtensionLoading.create(uid)
+  ExtensionSearchViewStates.set(uid, state, state)
+  const loadCommand = ExtensionSearchViewStates.wrapAsyncCommand(loadContentWithContext)
+
+  await loadCommand(uid, null)
+
+  const { newState } = ExtensionSearchViewStates.get(uid)
+  expect(newState.autoFadeScrollBar).toBe(true)
+  expect(rendererRpc.invocations).toEqual([['Preferences.get', 'extensions.autoFadeScrollBar']])
+  expect(extensionManagementRpc.invocations).toHaveLength(1)
 })
