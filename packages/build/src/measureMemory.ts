@@ -2,9 +2,10 @@ import { measureMemory } from '@lvce-editor/measure-memory'
 import { join } from 'node:path'
 import { root } from './root.ts'
 
-// Main measured 551,912 bytes and this candidate measured 553,204 bytes (Linux Chromium).
-// The 1,292-byte increase is 0.23%; keep a 796-byte platform allowance.
-const threshold = 555_000
+// Main measured 554,460 bytes (Linux/Windows) and 554,532 bytes (macOS) in Chromium.
+// The extensions.autoFadeScrollBar setting adds 1,292 bytes (0.23%): 555,752 / 555,824 bytes.
+// Keep a 876-byte platform allowance above the macOS measurement.
+const threshold = 556_700
 
 const instantiations = 5_000
 
