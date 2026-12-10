@@ -241,6 +241,9 @@ test('loadContent preserves input made while extensions are loading', async () =
   const { promise: extensionsRequested, resolve: notifyExtensionsRequested } = Promise.withResolvers<void>()
   const { promise: extensions, resolve: resolveExtensions } = Promise.withResolvers<typeof mockExtensions>()
   using mockRpc = ExtensionManagementWorker.registerMockRpc({
+    'Extensions.checkForExtensionChanges'(): boolean {
+      return false
+    },
     'Extensions.getAllExtensions'(): Promise<typeof mockExtensions> {
       notifyExtensionsRequested()
       return extensions
@@ -269,11 +272,14 @@ test('loadContent preserves input made while extensions are loading', async () =
   expect(newState.searchValue).toBe('@')
   expect(newState.suggestOpen).toBe(true)
   expect(newState.allExtensions).toHaveLength(1)
-  expect(mockRpc.invocations).toEqual([['Extensions.getAllExtensions', '', Remote]])
+  expect(mockRpc.invocations).toEqual([['Extensions.getAllExtensions', '', Remote], ['Extensions.checkForExtensionChanges']])
 })
 
 test('loadContent preserves input made before loading starts', async () => {
   using mockRpc = ExtensionManagementWorker.registerMockRpc({
+    'Extensions.checkForExtensionChanges'(): boolean {
+      return false
+    },
     'Extensions.getAllExtensions'(): typeof mockExtensions {
       return mockExtensions
     },
@@ -299,13 +305,16 @@ test('loadContent preserves input made before loading starts', async () => {
   expect(newState.searchValue).toBe('@')
   expect(newState.suggestOpen).toBe(true)
   expect(newState.allExtensions).toHaveLength(1)
-  expect(mockRpc.invocations).toEqual([['Extensions.getAllExtensions', '', Remote]])
+  expect(mockRpc.invocations).toEqual([['Extensions.getAllExtensions', '', Remote], ['Extensions.checkForExtensionChanges']])
 })
 
 test('loadContent does not restore saved search after clear while extensions are loading', async () => {
   const { promise: extensionsRequested, resolve: notifyExtensionsRequested } = Promise.withResolvers<void>()
   const { promise: extensions, resolve: resolveExtensions } = Promise.withResolvers<typeof mockExtensions>()
   using mockRpc = ExtensionManagementWorker.registerMockRpc({
+    'Extensions.checkForExtensionChanges'(): boolean {
+      return false
+    },
     'Extensions.getAllExtensions'(): Promise<typeof mockExtensions> {
       notifyExtensionsRequested()
       return extensions
@@ -333,7 +342,7 @@ test('loadContent does not restore saved search after clear while extensions are
   const { newState } = ExtensionSearchViewStates.get(uid)
   expect(newState.searchValue).toBe('')
   expect(newState.allExtensions).toHaveLength(1)
-  expect(mockRpc.invocations).toEqual([['Extensions.getAllExtensions', '', Remote]])
+  expect(mockRpc.invocations).toEqual([['Extensions.getAllExtensions', '', Remote], ['Extensions.checkForExtensionChanges']])
 })
 
 test('loadContent enables auto fading scrollbar from preference', async () => {

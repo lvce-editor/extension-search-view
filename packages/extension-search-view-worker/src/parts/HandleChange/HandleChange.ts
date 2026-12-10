@@ -9,6 +9,7 @@ import * as GetInputActions from '../GetInputActions/GetInputActions.ts'
 import * as GetListHeight from '../GetListHeight/GetListHeight.ts'
 import * as GetNumberOfVisibleItems from '../GetNumberOfVisibleItems/GetNumberOfVisibleItems.ts'
 import * as GetScrollBarSize from '../GetScrollBarSize/GetScrollBarSize.ts'
+import * as RefreshExtensionsIfChanged from '../RefreshExtensionsIfChanged/RefreshExtensionsIfChanged.ts'
 import * as ScrollBarFunctions from '../ScrollBarFunctions/ScrollBarFunctions.ts'
 import * as SearchExtensions from '../SearchExtensions/SearchExtensions.ts'
 
@@ -72,12 +73,15 @@ export const handleChangeWithContext = async (
   }
   const requestVersion = ++requestVersionGenerator.value
   requestVersions.set(uid, requestVersion)
-  const requestState: State = {
-    ...context.getState(),
-    ...update,
-    initial: false,
-  }
   try {
+    if (waitForExtensions) {
+      await RefreshExtensionsIfChanged.refreshExtensionsIfChanged(context)
+    }
+    const requestState: State = {
+      ...context.getState(),
+      ...update,
+      initial: false,
+    }
     const result = await getSearchResult(requestState)
     await context.updateState((state) => {
       const { uid } = state
