@@ -71,6 +71,7 @@ export const parseValue = (value: string): ParsedExtensionSearchValue => {
     }
     return ''
   })
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- the flags are set inside the replaceAll callback, which TypeScript narrowing does not track
   const isLocal = enabled || builtin || disabled || outdated || installed || linked
 
   return {

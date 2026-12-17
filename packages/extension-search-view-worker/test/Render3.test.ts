@@ -1,4 +1,4 @@
-import { expect, jest, test } from '@jest/globals'
+import { beforeEach, expect, jest, test } from '@jest/globals'
 import { createMockRpc } from '@lvce-editor/rpc'
 import { RendererProcess } from '@lvce-editor/rpc-registry'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
@@ -9,6 +9,10 @@ import * as FocusId from '../src/parts/FocusId/FocusId.ts'
 import * as InputSource from '../src/parts/InputSource/InputSource.ts'
 import * as Render3 from '../src/parts/Render3/Render3.ts'
 import * as WhenExpression from '../src/parts/WhenExpression/WhenExpression.ts'
+
+beforeEach(() => {
+  ExtensionSearchViewStates.clear()
+})
 
 test('returns empty array when diffResult is empty', async () => {
   const uid = 1

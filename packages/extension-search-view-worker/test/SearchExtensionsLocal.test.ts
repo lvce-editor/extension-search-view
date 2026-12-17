@@ -37,7 +37,7 @@ test('searchExtensions - error - extension name is of type number', async () => 
     },
   ] as unknown as readonly ExtensionListItem[]
   const searchValue = 'test'
-  await expect(SearchExtensionsLocal.getExtensions(extensions, ParseExtensionSearchValue.parseValue(searchValue))).rejects.toThrow()
+  await expect(SearchExtensionsLocal.getExtensions(extensions, ParseExtensionSearchValue.parseValue(searchValue))).rejects.toThrow(TypeError)
 })
 
 test('searchExtensions - error - extension id is of type number', async () => {
@@ -48,13 +48,13 @@ test('searchExtensions - error - extension id is of type number', async () => {
     },
   ] as unknown as readonly ExtensionListItem[]
   const searchValue = 'test'
-  await expect(SearchExtensionsLocal.getExtensions(extensions, ParseExtensionSearchValue.parseValue(searchValue))).rejects.toThrow()
+  await expect(SearchExtensionsLocal.getExtensions(extensions, ParseExtensionSearchValue.parseValue(searchValue))).rejects.toThrow(TypeError)
 })
 
 test('searchExtensions - error - extension is null', async () => {
   const extensions = [null] as unknown as readonly ExtensionListItem[]
   const searchValue = 'test'
-  await expect(SearchExtensionsLocal.getExtensions(extensions, ParseExtensionSearchValue.parseValue(searchValue))).rejects.toThrow()
+  await expect(SearchExtensionsLocal.getExtensions(extensions, ParseExtensionSearchValue.parseValue(searchValue))).rejects.toThrow(TypeError)
 })
 
 test('searchExtensions - error - extension is of type number', async () => {

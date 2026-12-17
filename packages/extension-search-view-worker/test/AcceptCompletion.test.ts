@@ -1,7 +1,11 @@
-import { expect, test } from '@jest/globals'
+import { beforeEach, expect, test } from '@jest/globals'
 import { acceptCompletion, acceptCompletionWithContext } from '../src/parts/AcceptCompletion/AcceptCompletion.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as ExtensionSearchViewStates from '../src/parts/ExtensionSearchViewStates/ExtensionSearchViewStates.ts'
+
+beforeEach(() => {
+  ExtensionSearchViewStates.clear()
+})
 
 test('accepts focused completion', async () => {
   const state = {

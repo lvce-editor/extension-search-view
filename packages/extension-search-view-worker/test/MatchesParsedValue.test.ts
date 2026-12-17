@@ -427,7 +427,7 @@ test('category - throws when extension is null', () => {
     query: '',
     sort: 'name',
   }
-  expect(() => matchesParsedValue(extension, parsedValue)).toThrow()
+  expect(() => matchesParsedValue(extension, parsedValue)).toThrow(TypeError)
 })
 
 test('category - throws when extension is undefined', () => {
@@ -444,7 +444,7 @@ test('category - throws when extension is undefined', () => {
     query: '',
     sort: 'name',
   }
-  expect(() => matchesParsedValue(extension, parsedValue)).toThrow()
+  expect(() => matchesParsedValue(extension, parsedValue)).toThrow(TypeError)
 })
 
 test('category - returns false when extension is not an object', () => {

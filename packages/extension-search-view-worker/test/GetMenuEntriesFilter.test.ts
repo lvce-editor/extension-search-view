@@ -1,4 +1,4 @@
-import { expect, test } from '@jest/globals'
+import { beforeEach, expect, test } from '@jest/globals'
 import type { ContextMenuProps } from '../src/parts/ContextMenuProps/ContextMenuProps.ts'
 import { commandMap } from '../src/parts/CommandMap/CommandMap.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
@@ -7,6 +7,10 @@ import { getMenuEntries2 } from '../src/parts/GetMenuEntries2/GetMenuEntries2.ts
 import { getMenuEntriesFilter } from '../src/parts/GetMenuEntriesFilter/GetMenuEntriesFilter.ts'
 import { getMenuIds } from '../src/parts/GetMenuIds/GetMenuIds.ts'
 import * as MenuItemFlags from '../src/parts/MenuItemFlags/MenuItemFlags.ts'
+
+beforeEach(() => {
+  ExtensionSearchViewStates.clear()
+})
 
 test('returns array with filter menu entries', () => {
   const menuEntries = getMenuEntriesFilter()
