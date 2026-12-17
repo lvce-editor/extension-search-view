@@ -14,6 +14,7 @@ const matchesId = (extension: ExtensionListItem, query: string): boolean => {
 
 const matchesCategory = (extension: ExtensionListItem, category: string): boolean => {
   return (
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- extensions arrive from the extension management worker over RPC and are not validated
     extension &&
     typeof extension === 'object' &&
     'categories' in extension &&
