@@ -62,12 +62,21 @@ const getSearchResult = async (state: State): Promise<SearchResult> => {
   }
 }
 
+// A blur or focus change while the search is pending wins over the focus requested
+// by the change, so that a late search result cannot steal focus back.
+const getFocus = (currentFocus: number, initialFocus: number, requestedFocus: number): number => {
+  if (currentFocus !== initialFocus) {
+    return currentFocus
+  }
+  return requestedFocus
+}
+
 export const handleChangeWithContext = async (
   context: AsyncCommandContext<State>,
   update: Partial<State>,
   waitForExtensions = true,
 ): Promise<void> => {
-  const { uid } = context.getState()
+  const { focus: initialFocus, uid } = context.getState()
   if (waitForExtensions) {
     await ExtensionLoading.wait(uid)
   }
@@ -84,7 +93,7 @@ export const handleChangeWithContext = async (
     }
     const result = await getSearchResult(requestState)
     await context.updateState((state) => {
-      const { uid } = state
+      const { focus, uid } = state
       if (requestVersions.get(uid) !== requestVersion) {
         return state
       }
@@ -93,18 +102,20 @@ export const handleChangeWithContext = async (
         ...update,
         initial: false,
         ...result,
+        focus: getFocus(focus, initialFocus, result.focus),
       }
     })
   } catch (error) {
     await ErrorHandling.handleError(error)
     await context.updateState((state) => {
-      const { uid } = state
+      const { focus, uid } = state
       if (requestVersions.get(uid) !== requestVersion) {
         return state
       }
       return {
         ...state,
         ...update,
+        focus: getFocus(focus, initialFocus, update.focus ?? focus),
         initial: false,
         message: error instanceof Error ? error.message : String(error),
       }
