@@ -16,7 +16,8 @@ fi
 
 function updateDependencies {
   echo "updating dependencies..."
-  ncu -u -x @types/node -x rollup -x @babel/preset-typescript -x typescript -x @lvce-editor/server -x @lvce-editor/test-with-playwright
+  ncu -u --cooldown 7 --reject "@lvce-editor/*" -x @types/node -x rollup -x @babel/preset-typescript -x typescript -x @lvce-editor/server -x @lvce-editor/test-with-playwright &&
+  ncu -u --filter "@lvce-editor/*" -x @lvce-editor/server -x @lvce-editor/test-with-playwright
 }
 
                                                        updateDependencies             &&

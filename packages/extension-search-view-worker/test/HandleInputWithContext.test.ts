@@ -1,4 +1,4 @@
-import { expect, test } from '@jest/globals'
+import { beforeEach, expect, test } from '@jest/globals'
 import { ExtensionManagementWorker } from '@lvce-editor/rpc-registry'
 import type { State } from '../src/parts/State/State.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
@@ -8,6 +8,10 @@ import { handleBlur } from '../src/parts/HandleBlur/HandleBlur.ts'
 import { handleInputWithContext } from '../src/parts/HandleInput/HandleInput.ts'
 import * as InputSource from '../src/parts/InputSource/InputSource.ts'
 import { Remote } from '../src/parts/PlatformType/PlatformType.ts'
+
+beforeEach(() => {
+  ExtensionSearchViewStates.clear()
+})
 
 const mockExtensions = [
   {
