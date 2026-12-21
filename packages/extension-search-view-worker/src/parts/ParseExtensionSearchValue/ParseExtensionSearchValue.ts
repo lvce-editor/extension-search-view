@@ -3,6 +3,10 @@ import * as ExtensionFilterParameter from '../ExtensionFilterParameter/Extension
 
 const RE_LEADING_COLON = /^:/
 const RE_PARAM = /@[\w-]+(?::\w+)?/g
+// @category accepts a quoted value (`@category:"data science"`), an unquoted value (`@category:ai`),
+// a quoted value without a colon (`@category"ai"`) or a space separated value (`@category ai`), so that
+// the whole parameter is consumed from the query.
+const RE_CATEGORY = /@category(?:\s*:?(?:"[^"]*"|[\w.-]+))?/g
 
 const deserializeCategory = (value: string): string => {
   if (value.startsWith(':"') && value.endsWith('"')) {
@@ -30,7 +34,13 @@ export const parseValue = (value: string): ParsedExtensionSearchValue => {
   let category = ''
   let mcpServers = false
   // TODO this is not very functional code (assignment)
-  const replaced = value.replaceAll(RE_PARAM, (match, by, order) => {
+  const withoutCategory = value.replaceAll(RE_CATEGORY, (match) => {
+    // only this match, not the whole input, so that other parameters such as @builtin are not included
+    const raw = match.slice(ExtensionFilterParameter.Category.length).trim()
+    category = deserializeCategory(raw).toLowerCase()
+    return ''
+  })
+  const replaced = withoutCategory.replaceAll(RE_PARAM, (match, by, order) => {
     if (match.startsWith(ExtensionFilterParameter.Installed)) {
       installed = true
     }
@@ -62,10 +72,6 @@ export const parseValue = (value: string): ParsedExtensionSearchValue => {
     if (match.startsWith(ExtensionFilterParameter.Id)) {
       // TODO improve parsing
       id = value.replace('@id:', '')
-    }
-    if (match.startsWith(ExtensionFilterParameter.Category)) {
-      const raw = value.replace('@category', '')
-      category = deserializeCategory(raw)
     }
     if (match.startsWith(ExtensionFilterParameter.Outdated)) {
       outdated = true

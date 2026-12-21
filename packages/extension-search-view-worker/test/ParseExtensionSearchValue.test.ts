@@ -133,3 +133,51 @@ test('parseValue - without @mcpservers', () => {
     mcpServers: false,
   })
 })
+
+test('parseValue - @builtin combined with quoted @category', () => {
+  const parsed = ParseExtensionSearchValue.parseValue('@builtin @category:"ai"')
+  expect(parsed).toMatchObject({
+    builtin: true,
+    category: 'ai',
+    isLocal: true,
+  })
+  expect(parsed.query.trim()).toBe('')
+})
+
+test('parseValue - quoted @category combined with @builtin in reversed order', () => {
+  const parsed = ParseExtensionSearchValue.parseValue('@category:"ai" @builtin')
+  expect(parsed).toMatchObject({
+    builtin: true,
+    category: 'ai',
+    isLocal: true,
+  })
+  expect(parsed.query.trim()).toBe('')
+})
+
+test('parseValue - unquoted @category:ai', () => {
+  const parsed = ParseExtensionSearchValue.parseValue('@category:ai')
+  expect(parsed.category).toBe('ai')
+  expect(parsed.query).toBe('')
+})
+
+test('parseValue - @category with quoted value containing a space', () => {
+  const parsed = ParseExtensionSearchValue.parseValue('@category:"Programming Languages"')
+  expect(parsed.category).toBe('programming languages')
+  expect(parsed.query).toBe('')
+})
+
+test('parseValue - @category value is lowercased', () => {
+  expect(ParseExtensionSearchValue.parseValue('@category:"AI"').category).toBe('ai')
+})
+
+test('parseValue - @category with space-separated value is consumed from query', () => {
+  const parsed = ParseExtensionSearchValue.parseValue('@category themes')
+  expect(parsed.category).toBe('themes')
+  expect(parsed.query.trim()).toBe('')
+})
+
+test('parseValue - @category keeps free text query', () => {
+  const parsed = ParseExtensionSearchValue.parseValue('@category:"ai" claude')
+  expect(parsed.category).toBe('ai')
+  expect(parsed.query.trim()).toBe('claude')
+})

@@ -545,3 +545,48 @@ test('category - returns false when categories is not an array', () => {
   }
   expect(matchesParsedValue(extension, parsedValue)).toBe(false)
 })
+
+const createCategorizedExtension = (name: string, id: string, categories: readonly string[]): ExtensionListItem => ({
+  ...createExtension(name, id),
+  categories,
+})
+
+test('does not match extension in a different category when category is set and query is empty', () => {
+  const extension = createCategorizedExtension('Some Theme', 'test-theme', ['Themes'])
+  expect(matchesParsedValue(extension, { ...createParsedValue(''), builtin: true, category: 'ai', isLocal: true })).toBe(false)
+})
+
+test('matches extension in the category when category is set and query is empty', () => {
+  const extension = createCategorizedExtension('Claude Code', 'anthropic.claude-code', ['AI'])
+  expect(matchesParsedValue(extension, { ...createParsedValue(''), category: 'ai' })).toBe(true)
+})
+
+test('excludes category match whose name does not match the free text query', () => {
+  const extension = createCategorizedExtension('Codex', 'openai.codex', ['AI'])
+  expect(matchesParsedValue(extension, { ...createParsedValue('claude'), category: 'ai' })).toBe(false)
+})
+
+test('matches when both category and free text query match', () => {
+  const extension = createCategorizedExtension('Claude Code', 'anthropic.claude-code', ['AI'])
+  expect(matchesParsedValue(extension, { ...createParsedValue('claude'), category: 'ai' })).toBe(true)
+})
+
+test('category comparison is case insensitive on the parsed value', () => {
+  const extension = createCategorizedExtension('Claude Code', 'anthropic.claude-code', ['AI'])
+  expect(matchesParsedValue(extension, { ...createParsedValue(''), category: 'AI' })).toBe(true)
+})
+
+test('does not match non builtin extensions for @builtin', () => {
+  const extension = { ...createCategorizedExtension('Claude Code', 'anthropic.claude-code', ['AI']), builtin: false }
+  expect(matchesParsedValue(extension, { ...createParsedValue(''), builtin: true })).toBe(false)
+})
+
+test('matches builtin extensions for @builtin with category', () => {
+  const extension = { ...createCategorizedExtension('Claude Code', 'anthropic.claude-code', ['AI']), builtin: true }
+  expect(matchesParsedValue(extension, { ...createParsedValue(''), builtin: true, category: 'ai' })).toBe(true)
+})
+
+test('ignores whitespace left over from removed parameters when matching the query', () => {
+  const extension = createExtension('Codex', 'openai.codex')
+  expect(matchesParsedValue(extension, { ...createParsedValue(' '), builtin: false })).toBe(true)
+})
