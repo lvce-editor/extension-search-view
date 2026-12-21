@@ -78,3 +78,41 @@ test('searchExtensions - match by lowercase name', async () => {
   ]
   expect(await SearchExtensionsLocal.getExtensions(extensions, ParseExtensionSearchValue.parseValue(searchValue))).toMatchObject(expected)
 })
+
+const createBuiltinExtension = (name: string, id: string, builtin: boolean, categories: readonly string[]): ExtensionListItem => ({
+  builtin,
+  categories,
+  description: '',
+  disabled: false,
+  downloadCount: 'n/a',
+  icon: '',
+  id,
+  linked: false,
+  name,
+  publisher: 'test-publisher',
+  rating: 'n/a',
+  size: 1000,
+  status: '',
+  updatedDate: 1_000_000,
+  uri: 'test-uri',
+})
+
+test('getExtensions - @builtin combined with @category:"ai" returns builtin AI extensions', async () => {
+  const extensions = [
+    createBuiltinExtension('Claude Code', 'anthropic.claude-code', true, ['AI']),
+    createBuiltinExtension('Codex', 'openai.codex', true, ['AI']),
+    createBuiltinExtension('Dark Theme', 'test.dark-theme', true, ['Themes']),
+    createBuiltinExtension('Claude Helper', 'test.claude-helper', false, ['AI']),
+  ]
+  const result = await SearchExtensionsLocal.getExtensions(extensions, ParseExtensionSearchValue.parseValue('@builtin @category:"ai"'))
+  expect(result.map((extension) => extension.id)).toEqual(['anthropic.claude-code', 'openai.codex'])
+})
+
+test('getExtensions - @category:"ai" with reversed @builtin returns same builtin AI extensions', async () => {
+  const extensions = [
+    createBuiltinExtension('Claude Code', 'anthropic.claude-code', true, ['AI']),
+    createBuiltinExtension('Dark Theme', 'test.dark-theme', true, ['Themes']),
+  ]
+  const result = await SearchExtensionsLocal.getExtensions(extensions, ParseExtensionSearchValue.parseValue('@category:"ai" @builtin'))
+  expect(result.map((extension) => extension.id)).toEqual(['anthropic.claude-code'])
+})
