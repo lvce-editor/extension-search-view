@@ -36,6 +36,9 @@ export const matchesParsedValue = (extension: ExtensionListItem, parsedValue: Pa
   if (parsedValue.builtin && !extension.builtin) {
     return false
   }
+  if (parsedValue.mcpServers && !extension.mcpServer) {
+    return false
+  }
   if (parsedValue.id && extension.id) {
     return parsedValue.id === extension.id
   }

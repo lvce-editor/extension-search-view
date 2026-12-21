@@ -7,6 +7,7 @@ export interface ExtensionListItem {
   readonly icon: string
   readonly id: string
   readonly linked: boolean
+  readonly mcpServer?: boolean
   readonly name: string
   readonly publisher: string
   readonly rating: string

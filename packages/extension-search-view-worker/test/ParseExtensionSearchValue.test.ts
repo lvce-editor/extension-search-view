@@ -113,6 +113,27 @@ test('parseValue - @most-popular', () => {
   })
 })
 
+test('parseValue - @mcpservers', () => {
+  expect(ParseExtensionSearchValue.parseValue('@mcpservers')).toMatchObject({
+    isLocal: false,
+    mcpServers: true,
+    query: '',
+  })
+})
+
+test('parseValue - @mcpservers with query', () => {
+  expect(ParseExtensionSearchValue.parseValue('claude @mcpservers')).toMatchObject({
+    mcpServers: true,
+    query: 'claude ',
+  })
+})
+
+test('parseValue - without @mcpservers', () => {
+  expect(ParseExtensionSearchValue.parseValue('claude')).toMatchObject({
+    mcpServers: false,
+  })
+})
+
 test('parseValue - @builtin combined with quoted @category', () => {
   const parsed = ParseExtensionSearchValue.parseValue('@builtin @category:"ai"')
   expect(parsed).toMatchObject({

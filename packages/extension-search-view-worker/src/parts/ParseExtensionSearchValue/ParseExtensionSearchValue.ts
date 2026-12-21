@@ -32,6 +32,7 @@ export const parseValue = (value: string): ParsedExtensionSearchValue => {
   let id = ''
   let outdated = false
   let category = ''
+  let mcpServers = false
   // TODO this is not very functional code (assignment)
   const withoutCategory = value.replaceAll(RE_CATEGORY, (match) => {
     // only this match, not the whole input, so that other parameters such as @builtin are not included
@@ -75,6 +76,9 @@ export const parseValue = (value: string): ParsedExtensionSearchValue => {
     if (match.startsWith(ExtensionFilterParameter.Outdated)) {
       outdated = true
     }
+    if (match.startsWith(ExtensionFilterParameter.McpServers)) {
+      mcpServers = true
+    }
     return ''
   })
   // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- the flags are set inside the replaceAll callback, which TypeScript narrowing does not track
@@ -89,6 +93,7 @@ export const parseValue = (value: string): ParsedExtensionSearchValue => {
     installed,
     isLocal,
     linked,
+    mcpServers,
     outdated,
     query: replaced,
     sort,

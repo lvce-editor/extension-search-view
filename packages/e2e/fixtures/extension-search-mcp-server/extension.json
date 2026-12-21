@@ -1,0 +1,11 @@
+{
+  "id": "test.extension-search-mcp-server",
+  "name": "MCP Server Test Extension",
+  "description": "Extension that contributes an MCP server",
+  "mcpServers": [
+    {
+      "id": "test-mcp-server",
+      "label": "Test MCP Server"
+    }
+  ]
+}

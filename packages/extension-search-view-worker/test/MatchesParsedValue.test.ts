@@ -47,6 +47,33 @@ test('does not match regular extensions for @linked', () => {
   expect(matchesParsedValue(extension, parsedValue)).toBe(false)
 })
 
+test('matches mcp server extensions for @mcpservers', () => {
+  const extension = { ...createExtension('Git MCP Server', 'test-git-mcp'), mcpServer: true }
+  const parsedValue = { ...createParsedValue(''), mcpServers: true }
+
+  expect(matchesParsedValue(extension, parsedValue)).toBe(true)
+})
+
+test('does not match regular extensions for @mcpservers', () => {
+  const extension = createExtension('Claude Code', 'builtin.claude-code')
+  const parsedValue = { ...createParsedValue('claude '), mcpServers: true }
+
+  expect(matchesParsedValue(extension, parsedValue)).toBe(false)
+})
+
+test('matches mcp server extensions for @mcpservers with query', () => {
+  const extension = { ...createExtension('Git MCP Server', 'test-git-mcp'), mcpServer: true }
+
+  expect(matchesParsedValue(extension, { ...createParsedValue(' git'), mcpServers: true })).toBe(true)
+  expect(matchesParsedValue(extension, { ...createParsedValue(' claude'), mcpServers: true })).toBe(false)
+})
+
+test('ignores whitespace around the query', () => {
+  const extension = createExtension('abc', 'test-abc')
+
+  expect(matchesParsedValue(extension, createParsedValue(' abc '))).toBe(true)
+})
+
 test.each([
   { description: 'matches extension by name', expected: true, id: 'test-extension', name: 'Test Extension', query: 'test' },
   { description: 'matches extension by id', expected: true, id: 'test-extension', name: 'Test Extension', query: 'extension' },
