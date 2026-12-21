@@ -65,7 +65,7 @@ test('fuzzy filters completions while typing', async () => {
   const state = { ...createDefaultState(), allExtensions: mockExtensions, platform: Remote }
   const result = await handleInput(state, '@bti', 1, 4)
 
-  expect(result.completionItems).toEqual([{ highlights: [0, 2, 5, 7], label: '@builtin' }])
+  expect(result.completionItems).toStrictEqual([{ highlights: [0, 2, 5, 7], label: '@builtin' }])
 })
 
 test('does not open completions for scripted input', async () => {

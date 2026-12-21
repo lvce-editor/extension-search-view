@@ -15,7 +15,7 @@ test('returns extensions for Web platform', async () => {
     },
   })
   const result = await GetAllExtensions.getAllExtensions(assetDir, Web)
-  expect(result).toEqual(mockExtensions)
+  expect(result).toStrictEqual(mockExtensions)
 })
 
 test('returns empty array for Web platform when error occurs', async () => {
@@ -25,7 +25,7 @@ test('returns empty array for Web platform when error occurs', async () => {
     },
   })
   const result = await GetAllExtensions.getAllExtensions(assetDir, Web)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('returns extensions for Remote platform', async () => {
@@ -37,7 +37,7 @@ test('returns extensions for Remote platform', async () => {
     },
   })
   const result = await GetAllExtensions.getAllExtensions(assetDir, Remote)
-  expect(result).toEqual(mockExtensions)
+  expect(result).toStrictEqual(mockExtensions)
 })
 
 test('throws for Remote platform when error occurs', async () => {
@@ -58,5 +58,5 @@ test('returns extensions for Electron platform', async () => {
     },
   })
   const result = await GetAllExtensions.getAllExtensions(assetDir, Electron)
-  expect(result).toEqual(mockExtensions)
+  expect(result).toStrictEqual(mockExtensions)
 })

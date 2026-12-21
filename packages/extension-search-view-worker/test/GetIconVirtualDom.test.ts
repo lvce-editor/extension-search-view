@@ -6,7 +6,7 @@ import * as GetIconVirtualDom from '../src/parts/GetIconVirtualDom/GetIconVirtua
 
 test('creates virtual dom node with default div type', () => {
   const result = GetIconVirtualDom.getIconVirtualDom('test')
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     childCount: 0,
     className: `${ClassNames.MaskIcon} MaskIcontest`,
     role: AriaRoles.None,
@@ -16,7 +16,7 @@ test('creates virtual dom node with default div type', () => {
 
 test('creates virtual dom node with custom type', () => {
   const result = GetIconVirtualDom.getIconVirtualDom('test', VirtualDomElements.Button)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     childCount: 0,
     className: `${ClassNames.MaskIcon} MaskIcontest`,
     role: AriaRoles.None,

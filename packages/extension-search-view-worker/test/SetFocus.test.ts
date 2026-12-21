@@ -8,5 +8,5 @@ test('setFocus calls RPC with correct parameters', async () => {
   })
   const focusId = 123
   await setFocus(focusId)
-  expect(mockRpc.invocations).toEqual([['Focus.setFocus', focusId]])
+  expect(mockRpc.invocations).toStrictEqual([['Focus.setFocus', focusId]])
 })

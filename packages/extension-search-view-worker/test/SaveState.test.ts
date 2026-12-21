@@ -15,7 +15,7 @@ test('saveState should return search value from extension search view states', (
 
   const result = saveState(mockState)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     deltaY: 0,
     searchValue: mockSearchValue,
   })

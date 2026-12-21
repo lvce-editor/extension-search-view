@@ -8,7 +8,7 @@ import * as GetSearchFieldVirtualDom from '../src/parts/GetSearchFieldVirtualDom
 test('creates basic search field virtual dom', () => {
   const result = GetSearchFieldVirtualDom.getSearchFieldVirtualDom('search', 'Search...', 'onInput()', [], [])
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: ClassNames.SearchField,
@@ -41,13 +41,13 @@ test('creates search field with inside buttons', () => {
   const insideButtons: readonly InputAction[] = [{ enabled: true, icon: 'icon', onClick: 'button1', title: 'Search', type: 0 }]
   const result = GetSearchFieldVirtualDom.getSearchFieldVirtualDom('search', 'Search...', 'onInput()', insideButtons, [])
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 2,
     className: ClassNames.SearchField,
     role: AriaRoles.None,
     type: VirtualDomElements.Div,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     autocapitalize: 'off',
     autocomplete: 'off',
     autocorrect: 'off',
@@ -61,7 +61,7 @@ test('creates search field with inside buttons', () => {
     spellcheck: false,
     type: VirtualDomElements.Input,
   })
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     childCount: 1,
     className: ClassNames.SearchFieldButtons,
     type: VirtualDomElements.Div,
@@ -73,7 +73,7 @@ test('creates search field with outside buttons', () => {
   const outsideButtons: readonly InputAction[] = [{ enabled: true, icon: 'icon', onClick: 'button1', title: 'Search', type: 0 }]
   const result = GetSearchFieldVirtualDom.getSearchFieldVirtualDom('search', 'Search...', 'onInput()', [], outsideButtons)
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 2,
     className: ClassNames.SearchFieldContainer,
     role: AriaRoles.None,

@@ -6,7 +6,7 @@ import { getCompletionWidgetVirtualDom } from '../src/parts/GetCompletionWidgetV
 
 test('renders highlighted completion label', () => {
   const result = getCompletionLabelVirtualDom('@builtin', [0, 2, 5, 7])
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     { childCount: 1, className: 'ExtensionSearchCompletionHighlight', name: '@builtin', type: VirtualDomElements.Span },
     { childCount: 0, text: '@b', type: VirtualDomElements.Text },
     { childCount: 0, text: 'uil', type: VirtualDomElements.Text },
@@ -18,7 +18,7 @@ test('renders highlighted completion label', () => {
 
 test('renders unhighlighted completion label', () => {
   const result = getCompletionLabelVirtualDom('@builtin', [])
-  expect(result).toEqual([{ childCount: 0, text: '@builtin', type: VirtualDomElements.Text }])
+  expect(result).toStrictEqual([{ childCount: 0, text: '@builtin', type: VirtualDomElements.Text }])
 })
 
 test('renders completion item accessibility and focus', () => {
@@ -41,7 +41,7 @@ test('renders unfocused completion item', () => {
 
 test('renders completion listbox', () => {
   const result = getCompletionWidgetVirtualDom([{ highlights: [0, 1], label: '@builtin' }], 0)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     ariaLabel: 'Extension search completions',
     childCount: 1,
     className: 'ExtensionSearchCompletionWidget',

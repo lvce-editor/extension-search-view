@@ -7,5 +7,5 @@ test('renderMessage returns array with SetMessage method and state message', () 
   const state = createDefaultState()
   const { message } = state
   const result = renderMessage(state)
-  expect(result).toEqual([RenderMethod.SetMessage, message])
+  expect(result).toStrictEqual([RenderMethod.SetMessage, message])
 })

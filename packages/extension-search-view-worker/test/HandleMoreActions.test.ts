@@ -11,13 +11,13 @@ test('toolbar event opens the menu below the title bar', async () => {
   using rpc = RendererWorker.registerMockRpc({ 'ContextMenu.show2'() {} })
   expect(renderEventListeners()).toContainEqual({ name: 'handleExtensionsMoreActions', params: ['handleExtensionsMoreActions'] })
   expect(await handleExtensionsMoreActions(state)).toBe(state)
-  expect(rpc.invocations).toEqual([
+  expect(rpc.invocations).toStrictEqual([
     ['ContextMenu.show2', 42, MenuEntryId.ExtensionSearchFilter, 1172, 80, { menuId: MenuEntryId.ExtensionSearchFilter, subMenu: 'moreActions' }],
   ])
 })
 
 test('more actions opens Running Extensions using the application URI command', () => {
-  expect(getMenuEntries2(createDefaultState(), { menuId: MenuEntryId.ExtensionSearchFilter, subMenu: 'moreActions' })).toEqual([
+  expect(getMenuEntries2(createDefaultState(), { menuId: MenuEntryId.ExtensionSearchFilter, subMenu: 'moreActions' })).toStrictEqual([
     { args: ['running-extensions://'], command: 'Main.openUri', flags: 0, id: 'showRunningExtensions', label: 'Show Running Extensions' },
   ])
 })

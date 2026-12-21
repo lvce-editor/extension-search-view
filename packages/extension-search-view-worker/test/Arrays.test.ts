@@ -4,8 +4,8 @@ import * as Arrays from '../src/parts/Arrays/Arrays.ts'
 test('toSorted returns sorted array without mutating original', () => {
   const original = [3, 1, 4, 1, 5]
   const sorted = Arrays.toSorted(original, (a: number, b: number) => a - b)
-  expect(sorted).toEqual([1, 1, 3, 4, 5])
-  expect(original).toEqual([3, 1, 4, 1, 5])
+  expect(sorted).toStrictEqual([1, 1, 3, 4, 5])
+  expect(original).toStrictEqual([3, 1, 4, 1, 5])
 })
 
 test('isLastIndex returns true for last index', () => {

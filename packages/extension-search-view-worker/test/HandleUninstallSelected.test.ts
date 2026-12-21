@@ -13,7 +13,7 @@ test('uninstalls the focused extension', async () => {
 
   const result = await HandleUninstallSelected.handleUninstallSelected(state)
 
-  expect(extensionManagementWorker.invocations).toEqual([['Extensions.uninstall', 'test-id']])
+  expect(extensionManagementWorker.invocations).toStrictEqual([['Extensions.uninstall', 'test-id']])
   expect(result.items[0].status).toBe('not-installed')
 })
 

@@ -165,7 +165,7 @@ test('resize preserves other state properties', async () => {
   expect(result.focus).toBe(1)
   expect(result.focusedIndex).toBe(5)
   expect(result.searchValue).toBe('test')
-  expect(result.items).toEqual(items)
+  expect(result.items).toStrictEqual(items)
   expect(result.headerHeight).toBe(40)
   expect(result.itemHeight).toBe(20)
   expect(result.minimumSliderSize).toBe(20)

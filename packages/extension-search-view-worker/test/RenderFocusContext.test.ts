@@ -11,7 +11,7 @@ test('returns empty array when focus is None', () => {
     uid: 123,
   }
   const result = renderFocusContext(state)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('returns Viewlet.setFocusContext with FocusExtensionsInput when focus is Input', () => {
@@ -21,7 +21,7 @@ test('returns Viewlet.setFocusContext with FocusExtensionsInput when focus is In
     uid: 456,
   }
   const result = renderFocusContext(state)
-  expect(result).toEqual(['Viewlet.setFocusContext', 456, WhenExpression.FocusExtensionsInput])
+  expect(result).toStrictEqual(['Viewlet.setFocusContext', 456, WhenExpression.FocusExtensionsInput])
 })
 
 test('returns Viewlet.setFocusContext with FocusExtensions when focus is List', () => {
@@ -31,5 +31,5 @@ test('returns Viewlet.setFocusContext with FocusExtensions when focus is List', 
     uid: 789,
   }
   const result = renderFocusContext(state)
-  expect(result).toEqual(['Viewlet.setFocusContext', 789, WhenExpression.FocusExtensions])
+  expect(result).toStrictEqual(['Viewlet.setFocusContext', 789, WhenExpression.FocusExtensions])
 })

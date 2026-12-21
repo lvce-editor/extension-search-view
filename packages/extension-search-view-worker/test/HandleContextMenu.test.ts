@@ -39,7 +39,7 @@ test('handleContextMenu shows context menu for valid index', async () => {
   })
   const result = await HandleContextMenu.handleContextMenu(state, 0, 100, 120)
   expect(result.focusedIndex).toBe(1)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'ContextMenu.show2',
       123,
@@ -85,7 +85,7 @@ test('handleContextMenu includes builtin status', async () => {
   })
   const result = await HandleContextMenu.handleContextMenu(state, 0, 100, 110)
   expect(result.focusedIndex).toBe(0)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'ContextMenu.show2',
       123,
@@ -117,7 +117,7 @@ test.each([
   })
   const result = await HandleContextMenu.handleContextMenu(state, 0, 100, value)
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('handleContextMenu shows context menu for index 0', async () => {
@@ -136,7 +136,7 @@ test('handleContextMenu shows context menu for index 0', async () => {
   })
   const result = await HandleContextMenu.handleContextMenu(state, 0, 0, 15)
   expect(result.focusedIndex).toBe(0)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'ContextMenu.show2',
       456,
@@ -165,7 +165,7 @@ test('handleContextMenu shows context menu with scrolled state', async () => {
   })
   const result = await HandleContextMenu.handleContextMenu(state, 0, 150, 100)
   expect(result.focusedIndex).toBe(4)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'ContextMenu.show2',
       789,

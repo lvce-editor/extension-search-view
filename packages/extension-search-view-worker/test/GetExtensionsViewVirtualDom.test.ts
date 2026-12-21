@@ -34,7 +34,7 @@ test('returns correct virtual DOM structure with default state', () => {
   const result = GetExtensionsViewVirtualDom.getExtensionsViewVirtualDom(state)
 
   expect(result.length).toBeGreaterThan(0)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     ariaBusy: false,
     ariaLive: 'polite',
     childCount: 2,

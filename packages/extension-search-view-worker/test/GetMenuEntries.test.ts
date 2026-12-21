@@ -9,7 +9,7 @@ test('getMenuEntries commands are registered as Extensions view commands', () =>
     .filter((menuEntry): boolean => menuEntry.command !== '')
     .map((menuEntry): string => menuEntry.command)
     .filter((command): boolean => !registeredCommands.has(command))
-  expect(missingCommands).toEqual([])
+  expect(missingCommands).toStrictEqual([])
 })
 
 test('disables unimplemented install another version action for non-builtin extensions', () => {

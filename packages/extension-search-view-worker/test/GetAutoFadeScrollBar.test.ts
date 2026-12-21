@@ -9,7 +9,7 @@ test('getAutoFadeScrollBar reads the extensions.autoFadeScrollBar preference', a
     },
   })
   expect(await getAutoFadeScrollBar()).toBe(true)
-  expect(mockRpc.invocations).toEqual([['Preferences.get', 'extensions.autoFadeScrollBar']])
+  expect(mockRpc.invocations).toStrictEqual([['Preferences.get', 'extensions.autoFadeScrollBar']])
 })
 
 test.each([

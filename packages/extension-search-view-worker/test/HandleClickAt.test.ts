@@ -60,7 +60,7 @@ test('handleClickAt does not open extension details when clicking an action butt
 
   const result = await handleClickAt(state, MouseEventType.LeftClick, 50, 115, 'test-extension-id')
 
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
   expect(result).toBe(state)
 })
 
@@ -103,7 +103,7 @@ test('handleClickAt handles left click and opens URI', async () => {
   const eventY = 115
   const result = await handleClickAt(state, MouseEventType.LeftClick, eventX, eventY)
 
-  expect(mockRpc.invocations).toEqual([['Main.openUri', { focus: undefined, uri: 'extension-detail:///test-extension-id' }]])
+  expect(mockRpc.invocations).toStrictEqual([['Main.openUri', { focus: undefined, uri: 'extension-detail:///test-extension-id' }]])
   expect(result.focus).toBe(FocusId.List)
 })
 
@@ -164,6 +164,6 @@ test('handleClickAt calculates correct index from coordinates', async () => {
   const eventY = 144
   const result = await handleClickAt(state, MouseEventType.LeftClick, eventX, eventY)
 
-  expect(mockRpc.invocations).toEqual([['Main.openUri', { focus: undefined, uri: 'extension-detail:///extension-2' }]])
+  expect(mockRpc.invocations).toStrictEqual([['Main.openUri', { focus: undefined, uri: 'extension-detail:///extension-2' }]])
   expect(result.focusedIndex).toBe(1)
 })

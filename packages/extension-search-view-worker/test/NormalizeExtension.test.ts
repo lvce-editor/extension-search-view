@@ -14,7 +14,7 @@ test('normalizeExtension returns correct ExtensionListItem structure', () => {
 
   const result = NormalizeExtension.normalizeExtension(extension, 1, '/test/assets')
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     builtin: false,
     categories: [],
     description: 'Test Description',
@@ -42,7 +42,7 @@ test('normalizeExtension handles extension with missing fields', () => {
 
   const result = NormalizeExtension.normalizeExtension(extension, 1, '/test/assets')
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     builtin: false,
     categories: [],
     description: 'n/a',
@@ -75,7 +75,7 @@ test('normalizeExtension handles different platform values', () => {
 
   const result = NormalizeExtension.normalizeExtension(extension, 2, '/test/assets')
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     builtin: false,
     categories: [],
     description: 'Test Description',

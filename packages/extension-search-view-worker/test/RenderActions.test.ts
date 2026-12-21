@@ -11,7 +11,7 @@ test('returns empty array when oldState equals newState', () => {
   const state = createDefaultState()
   ExtensionSearchViewStates.set(1, state, state)
   const result = renderActions(1)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('returns actions virtual dom when states are different', () => {

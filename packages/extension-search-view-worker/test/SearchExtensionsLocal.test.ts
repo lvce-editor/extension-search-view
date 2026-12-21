@@ -26,7 +26,7 @@ test('searchExtensions - error - extension has no name and no id', async () => {
     },
   ] as unknown as readonly ExtensionListItem[]
   const searchValue = 'test'
-  expect(await SearchExtensionsLocal.getExtensions(extensions, ParseExtensionSearchValue.parseValue(searchValue))).toEqual([])
+  expect(await SearchExtensionsLocal.getExtensions(extensions, ParseExtensionSearchValue.parseValue(searchValue))).toStrictEqual([])
 })
 
 test('searchExtensions - error - extension name is of type number', async () => {
@@ -60,7 +60,7 @@ test('searchExtensions - error - extension is null', async () => {
 test('searchExtensions - error - extension is of type number', async () => {
   const extensions = [123] as unknown as readonly ExtensionListItem[]
   const searchValue = 'test'
-  expect(await SearchExtensionsLocal.getExtensions(extensions, ParseExtensionSearchValue.parseValue(searchValue))).toEqual([])
+  expect(await SearchExtensionsLocal.getExtensions(extensions, ParseExtensionSearchValue.parseValue(searchValue))).toStrictEqual([])
 })
 
 test('searchExtensions - match by lowercase name', async () => {
@@ -105,7 +105,7 @@ test('getExtensions - @builtin combined with @category:"ai" returns builtin AI e
     createBuiltinExtension('Claude Helper', 'test.claude-helper', false, ['AI']),
   ]
   const result = await SearchExtensionsLocal.getExtensions(extensions, ParseExtensionSearchValue.parseValue('@builtin @category:"ai"'))
-  expect(result.map((extension) => extension.id)).toEqual(['anthropic.claude-code', 'openai.codex'])
+  expect(result.map((extension) => extension.id)).toStrictEqual(['anthropic.claude-code', 'openai.codex'])
 })
 
 test('getExtensions - @category:"ai" with reversed @builtin returns same builtin AI extensions', async () => {
@@ -114,5 +114,5 @@ test('getExtensions - @category:"ai" with reversed @builtin returns same builtin
     createBuiltinExtension('Dark Theme', 'test.dark-theme', true, ['Themes']),
   ]
   const result = await SearchExtensionsLocal.getExtensions(extensions, ParseExtensionSearchValue.parseValue('@category:"ai" @builtin'))
-  expect(result.map((extension) => extension.id)).toEqual(['anthropic.claude-code'])
+  expect(result.map((extension) => extension.id)).toStrictEqual(['anthropic.claude-code'])
 })

@@ -12,7 +12,7 @@ test('disable disables the focused extension', async () => {
   const state = { ...createDefaultState(), allExtensions: [extension], focusedIndex: 0, items: [extension] }
   const result = await disable(state)
   expect(result.items[0].status).toBe('disabled')
-  expect(mockRpc.invocations).toEqual([['ExtensionManagement.disable', 'test-id']])
+  expect(mockRpc.invocations).toStrictEqual([['ExtensionManagement.disable', 'test-id']])
 })
 
 test('disable returns the same state when no extension is focused', async () => {

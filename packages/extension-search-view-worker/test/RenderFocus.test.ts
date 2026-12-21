@@ -11,7 +11,7 @@ test('returns empty array when focus is None', () => {
     uid: 1,
   }
   const result = RenderFocus.renderFocus(state)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('returns empty array when focus is 0', () => {
@@ -21,7 +21,7 @@ test('returns empty array when focus is 0', () => {
     uid: 1,
   }
   const result = RenderFocus.renderFocus(state)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('returns focus selector command for Input focus', () => {
@@ -31,7 +31,7 @@ test('returns focus selector command for Input focus', () => {
     uid: 1,
   }
   const result = RenderFocus.renderFocus(state)
-  expect(result).toEqual(['Viewlet.focusSelector', 1, `[name="${InputName.Extensions}"]`])
+  expect(result).toStrictEqual(['Viewlet.focusSelector', 1, `[name="${InputName.Extensions}"]`])
 })
 
 test('returns focus selector command for List focus', () => {
@@ -41,7 +41,7 @@ test('returns focus selector command for List focus', () => {
     uid: 2,
   }
   const result = RenderFocus.renderFocus(state)
-  expect(result).toEqual(['Viewlet.focusSelector', 2, '.ListItems'])
+  expect(result).toStrictEqual(['Viewlet.focusSelector', 2, '.ListItems'])
 })
 
 test('returns focus selector command with different uid', () => {
@@ -51,7 +51,7 @@ test('returns focus selector command with different uid', () => {
     uid: 5,
   }
   const result = RenderFocus.renderFocus(state)
-  expect(result).toEqual(['Viewlet.focusSelector', 5, `[name="${InputName.Extensions}"]`])
+  expect(result).toStrictEqual(['Viewlet.focusSelector', 5, `[name="${InputName.Extensions}"]`])
 })
 
 test('returns focus selector command with empty selector for invalid focus value', () => {
@@ -61,5 +61,5 @@ test('returns focus selector command with empty selector for invalid focus value
     uid: 3,
   }
   const result = RenderFocus.renderFocus(state)
-  expect(result).toEqual(['Viewlet.focusSelector', 3, ''])
+  expect(result).toStrictEqual(['Viewlet.focusSelector', 3, ''])
 })

@@ -7,13 +7,13 @@ import * as RenderScrollBar from '../src/parts/RenderScrollBar/RenderScrollBar.t
 test('renders scrollbar with default state', () => {
   const state = createDefaultState()
   const result = RenderScrollBar.renderScrollBar(state)
-  expect(result).toEqual([RenderMethod.SetScrollBar, '0px 0px', '25px', ClassNames.ScrollBarThumb])
+  expect(result).toStrictEqual([RenderMethod.SetScrollBar, '0px 0px', '25px', ClassNames.ScrollBarThumb])
 })
 
 test('renders active scrollbar', () => {
   const state = { ...createDefaultState(), scrollBarActive: true }
   const result = RenderScrollBar.renderScrollBar(state)
-  expect(result).toEqual([RenderMethod.SetScrollBar, '0px 0px', '25px', `${ClassNames.ScrollBarThumb} ${ClassNames.ScrollBarThumbActive}`])
+  expect(result).toStrictEqual([RenderMethod.SetScrollBar, '0px 0px', '25px', `${ClassNames.ScrollBarThumb} ${ClassNames.ScrollBarThumbActive}`])
 })
 
 test('renders scrollbar with scroll position', () => {
@@ -36,5 +36,5 @@ test('uses list height when rendering scrollbar', () => {
     items: Array(20).fill(null),
   }
   const result = RenderScrollBar.renderScrollBar(state)
-  expect(result).toEqual([RenderMethod.SetScrollBar, '0px 96px', '64px', ClassNames.ScrollBarThumb])
+  expect(result).toStrictEqual([RenderMethod.SetScrollBar, '0px 96px', '64px', ClassNames.ScrollBarThumb])
 })

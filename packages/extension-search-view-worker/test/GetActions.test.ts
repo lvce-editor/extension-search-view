@@ -7,7 +7,7 @@ import * as MaskIcon from '../src/parts/MaskIcon/MaskIcon.ts'
 test('returns correct actions', () => {
   const actions = GetActions.getActions()
   expect(actions).toHaveLength(1)
-  expect(actions[0]).toEqual({
+  expect(actions[0]).toStrictEqual({
     command: '',
     icon: MaskIcon.Refresh,
     id: ViewletExtensionStrings.refresh(),
