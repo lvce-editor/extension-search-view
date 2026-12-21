@@ -14,6 +14,6 @@ test('handleInstall installs extension and updates status', async () => {
   const id = 'test-id'
 
   const result = await HandleInstall.handleInstall(state, id)
-  expect(mockRpc.invocations).toEqual([['ExtensionManagement.install', 'test-id']])
+  expect(mockRpc.invocations).toStrictEqual([['ExtensionManagement.install', 'test-id']])
   expect(result.items[0].status).toBe('enabled')
 })

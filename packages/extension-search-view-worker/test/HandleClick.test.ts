@@ -38,7 +38,7 @@ test('handleClick opens URI and updates state with focus', async () => {
 
   const result = await handleClick(state, 0)
 
-  expect(mockRpc.invocations).toEqual([['Main.openUri', { focus: undefined, uri: 'extension-detail:///test-extension-id' }]])
+  expect(mockRpc.invocations).toStrictEqual([['Main.openUri', { focus: undefined, uri: 'extension-detail:///test-extension-id' }]])
   expect(result.focus).toBe(FocusId.List)
   expect(result.focusedIndex).toBe(0)
 })
@@ -96,7 +96,7 @@ test('handleClick calculates actualIndex correctly with minLineY and preserves s
 
   const result = await handleClick(state, 0)
 
-  expect(mockRpc.invocations).toEqual([['Main.openUri', { focus: undefined, uri: 'extension-detail:///extension-2' }]])
+  expect(mockRpc.invocations).toStrictEqual([['Main.openUri', { focus: undefined, uri: 'extension-detail:///extension-2' }]])
   expect(result.focusedIndex).toBe(1)
   expect(result.focus).toBe(FocusId.List)
   expect(result.deltaY).toBe(20)
@@ -137,7 +137,7 @@ test('handleClick returns state with focus List and focusedIndex -1 when actualI
 
   const result = await handleClick(state, -1)
 
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
   expect(result.focus).toBe(FocusId.List)
   expect(result.focusedIndex).toBe(-1)
 })
@@ -174,7 +174,7 @@ test('handleClick returns state with focus List and focusedIndex -1 when actualI
 
   const result = await handleClick(state, 1)
 
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
   expect(result.focus).toBe(FocusId.List)
   expect(result.focusedIndex).toBe(-1)
 })

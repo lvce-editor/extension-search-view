@@ -6,7 +6,7 @@ import * as WhenExpression from '../src/parts/WhenExpression/WhenExpression.ts'
 
 test('returns array of key bindings', () => {
   const keyBindings = GetKeyBindings.getKeyBindings()
-  expect(keyBindings).toEqual([
+  expect(keyBindings).toStrictEqual([
     {
       command: 'Extensions.closeSuggest',
       key: KeyCode.Escape,

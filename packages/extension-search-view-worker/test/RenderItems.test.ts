@@ -6,11 +6,11 @@ import { renderItems } from '../src/parts/RenderItems/RenderItems.ts'
 test('renderItems returns setExtensionsDom command with virtual dom', () => {
   const state = createDefaultState()
   const result = renderItems(state)
-  expect(result).toEqual(['setExtensionsDom', expect.any(Object)])
+  expect(result).toStrictEqual(['setExtensionsDom', expect.any(Object)])
 })
 
 test('renderItems renders list focus outline without a focused item', () => {
   const state = { ...createDefaultState(), focus: FocusId.List, focusedIndex: -1 }
   const result = renderItems(state)
-  expect(result).toEqual(['setExtensionsDom', expect.any(Object)])
+  expect(result).toStrictEqual(['setExtensionsDom', expect.any(Object)])
 })

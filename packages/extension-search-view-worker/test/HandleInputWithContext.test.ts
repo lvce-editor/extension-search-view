@@ -85,7 +85,7 @@ test('handleInputWithContext does not restore input focus after blur during sear
   expect(newState.searchValue).toBe('atom')
   expect(newState.items).toHaveLength(1)
   expect(newState.focus).toBe(FocusId.None)
-  expect(mockRpc.invocations).toEqual([['Extensions.checkForExtensionChanges']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.checkForExtensionChanges']])
 })
 
 test('handleInputWithContext does not restore input focus after blur when search has no results', async () => {
@@ -106,7 +106,7 @@ test('handleInputWithContext does not restore input focus after blur when search
   const { newState } = ExtensionSearchViewStates.get(uid)
   expect(newState.items).toHaveLength(0)
   expect(newState.focus).toBe(FocusId.None)
-  expect(mockRpc.invocations).toEqual([['Extensions.checkForExtensionChanges']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.checkForExtensionChanges']])
 })
 
 test('handleInputWithContext keeps input focus when focus is unchanged during search', async () => {
@@ -126,5 +126,5 @@ test('handleInputWithContext keeps input focus when focus is unchanged during se
   const { newState } = ExtensionSearchViewStates.get(uid)
   expect(newState.searchValue).toBe('atom')
   expect(newState.focus).toBe(FocusId.Input)
-  expect(mockRpc.invocations).toEqual([['Extensions.checkForExtensionChanges']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.checkForExtensionChanges']])
 })

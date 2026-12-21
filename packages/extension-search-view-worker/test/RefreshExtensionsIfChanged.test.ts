@@ -66,9 +66,9 @@ test('search shows an extension installed by another process', async () => {
 
   await search(uid, 'claude')
 
-  expect(getItemIds(uid)).toEqual(['claude.extension'])
+  expect(getItemIds(uid)).toStrictEqual(['claude.extension'])
   expect(ExtensionSearchViewStates.get(uid).newState.allExtensions).toHaveLength(2)
-  expect(mockRpc.invocations).toEqual([['Extensions.checkForExtensionChanges'], ['Extensions.getAllExtensions', '', Remote]])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.checkForExtensionChanges'], ['Extensions.getAllExtensions', '', Remote]])
 })
 
 test('search keeps loaded extensions when nothing changed', async () => {
@@ -82,8 +82,8 @@ test('search keeps loaded extensions when nothing changed', async () => {
   await search(uid, 'sample')
   await search(uid, 'sample ext')
 
-  expect(getItemIds(uid)).toEqual(['sample.extension'])
-  expect(mockRpc.invocations).toEqual([['Extensions.checkForExtensionChanges'], ['Extensions.checkForExtensionChanges']])
+  expect(getItemIds(uid)).toStrictEqual(['sample.extension'])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.checkForExtensionChanges'], ['Extensions.checkForExtensionChanges']])
 })
 
 test('search is compatible with extension management workers without change detection', async () => {
@@ -92,8 +92,8 @@ test('search is compatible with extension management workers without change dete
 
   await search(uid, 'sample')
 
-  expect(getItemIds(uid)).toEqual(['sample.extension'])
-  expect(mockRpc.invocations).toEqual([['Extensions.checkForExtensionChanges']])
+  expect(getItemIds(uid)).toStrictEqual(['sample.extension'])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.checkForExtensionChanges']])
 })
 
 test('search does not check for extension changes on web', async () => {
@@ -102,8 +102,8 @@ test('search does not check for extension changes on web', async () => {
 
   await search(uid, 'sample')
 
-  expect(getItemIds(uid)).toEqual(['sample.extension'])
-  expect(mockRpc.invocations).toEqual([])
+  expect(getItemIds(uid)).toStrictEqual(['sample.extension'])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('concurrent searches share one refresh', async () => {
@@ -124,8 +124,8 @@ test('concurrent searches share one refresh', async () => {
   await Promise.all([first, second])
 
   expect(ExtensionSearchViewStates.get(uid).newState.searchValue).toBe('claude')
-  expect(getItemIds(uid)).toEqual(['claude.extension'])
-  expect(mockRpc.invocations).toEqual([['Extensions.checkForExtensionChanges'], ['Extensions.getAllExtensions', '', Remote]])
+  expect(getItemIds(uid)).toStrictEqual(['claude.extension'])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.checkForExtensionChanges'], ['Extensions.getAllExtensions', '', Remote]])
 })
 
 test('search shows an error when refreshing changed extensions fails', async () => {
@@ -144,5 +144,5 @@ test('search shows an error when refreshing changed extensions fails', async () 
   const { newState } = ExtensionSearchViewStates.get(uid)
   expect(newState.message).toContain('discovery failed')
   expect(newState.message).not.toBe(ViewletExtensionsStrings.noExtensionsFound())
-  expect(mockRpc.invocations).toEqual([['Extensions.checkForExtensionChanges'], ['Extensions.getAllExtensions', '', Remote]])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.checkForExtensionChanges'], ['Extensions.getAllExtensions', '', Remote]])
 })

@@ -33,7 +33,7 @@ test('copyExtensionId copies extension id to clipboard when item is focused', as
   }
   const result = await copyExtensionId(stateWithItem)
   expect(result).toBe(stateWithItem)
-  expect(mockRpc.invocations).toEqual([['ClipBoard.writeText', 'test-extension-id']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.writeText', 'test-extension-id']])
 })
 
 test('copyExtensionId returns state unchanged when no item is focused', async () => {
@@ -47,7 +47,7 @@ test('copyExtensionId returns state unchanged when no item is focused', async ()
   }
   const result = await copyExtensionId(stateWithNoFocus)
   expect(result).toBe(stateWithNoFocus)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('copyExtensionId returns state unchanged when items array is empty', async () => {
@@ -62,5 +62,5 @@ test('copyExtensionId returns state unchanged when items array is empty', async 
   }
   const result = await copyExtensionId(stateWithEmptyItems)
   expect(result).toBe(stateWithEmptyItems)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })

@@ -11,7 +11,7 @@ test('handleDisable disables extension and updates status', async () => {
   const extension = createExtension({ id: 'test-id' })
   const state = { ...CreateDefaultState.createDefaultState(), allExtensions: [extension], items: [extension] }
   const result = await HandleDisable.handleDisable(state, 'test-id')
-  expect(mockRpc.invocations).toEqual([['ExtensionManagement.disable', 'test-id']])
+  expect(mockRpc.invocations).toStrictEqual([['ExtensionManagement.disable', 'test-id']])
   expect(result.items[0].status).toBe('disabled')
 })
 
@@ -23,6 +23,6 @@ test('handleDisable preserves state on error', async () => {
   })
   const state = CreateDefaultState.createDefaultState()
   const result = await HandleDisable.handleDisable(state, 'test-id')
-  expect(mockRpc.invocations).toEqual([['ExtensionManagement.disable', 'test-id']])
+  expect(mockRpc.invocations).toStrictEqual([['ExtensionManagement.disable', 'test-id']])
   expect(result).toBe(state)
 })

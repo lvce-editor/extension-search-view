@@ -11,7 +11,7 @@ test('returns filter menu entries when menuId is ExtensionSearchFilter', () => {
     menuId: MenuEntryId.ExtensionSearchFilter as 95,
   }
   const result = getMenuEntries2(state, props)
-  expect(result).toEqual(getMenuEntriesFilter())
+  expect(result).toStrictEqual(getMenuEntriesFilter())
 })
 
 test('returns default menu entries when menuId is not ExtensionSearchFilter', () => {
@@ -23,7 +23,7 @@ test('returns default menu entries when menuId is not ExtensionSearchFilter', ()
     status: 'enabled',
   }
   const result = getMenuEntries2(state, props)
-  expect(result).toEqual(getMenuEntriesList(false, false, 'enabled'))
+  expect(result).toStrictEqual(getMenuEntriesList(false, false, 'enabled'))
 })
 
 test('returns menu entries for builtin extensions', () => {
@@ -35,5 +35,5 @@ test('returns menu entries for builtin extensions', () => {
     status: 'disabled',
   }
   const result = getMenuEntries2(state, props)
-  expect(result).toEqual(getMenuEntriesList(true, true, 'disabled'))
+  expect(result).toStrictEqual(getMenuEntriesList(true, true, 'disabled'))
 })

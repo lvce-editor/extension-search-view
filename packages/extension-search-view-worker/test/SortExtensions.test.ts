@@ -30,7 +30,7 @@ test('sortExtensions should sort by name and id by default', () => {
   ]
 
   const result = SortExtensions.sortExtensions(extensions)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     createExtension({ id: 'id-a', name: 'a' }),
     createExtension({ id: 'id-b', name: 'b' }),
     createExtension({ id: 'id-c', name: 'c' }),
@@ -40,13 +40,13 @@ test('sortExtensions should sort by name and id by default', () => {
 test('sortExtensions with empty array', () => {
   const extensions: readonly ExtensionListItem[] = []
   const result = SortExtensions.sortExtensions(extensions)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('sortExtensions with single extension', () => {
   const extensions: readonly ExtensionListItem[] = [createExtension({ id: 'id-single', name: 'single' })]
   const result = SortExtensions.sortExtensions(extensions)
-  expect(result).toEqual([createExtension({ id: 'id-single', name: 'single' })])
+  expect(result).toStrictEqual([createExtension({ id: 'id-single', name: 'single' })])
 })
 
 test('sortExtensions should handle extensions with same name but different ids', () => {
@@ -57,7 +57,7 @@ test('sortExtensions should handle extensions with same name but different ids',
   ]
 
   const result = SortExtensions.sortExtensions(extensions)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     createExtension({ id: 'id-a', name: 'same' }),
     createExtension({ id: 'id-b', name: 'same' }),
     createExtension({ id: 'id-c', name: 'same' }),
@@ -84,7 +84,7 @@ test('sortExtensions should sort by size when sort parameter is "size"', () => {
   }
 
   const result = SortExtensions.sortExtensions(extensions, parsedValue)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     createExtension({ id: 'id-large', name: 'large', size: 5000 }),
     createExtension({ id: 'id-medium', name: 'medium', size: 3000 }),
     createExtension({ id: 'id-small', name: 'small', size: 1000 }),
@@ -111,7 +111,7 @@ test('sortExtensions should sort by updatedDate when sort parameter is "updatedD
   }
 
   const result = SortExtensions.sortExtensions(extensions, parsedValue)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     createExtension({ id: 'id-new', name: 'new', updatedDate: 5000 }),
     createExtension({ id: 'id-medium', name: 'medium', updatedDate: 3000 }),
     createExtension({ id: 'id-old', name: 'old', updatedDate: 1000 }),
@@ -138,7 +138,7 @@ test('sortExtensions should handle empty sort parameter', () => {
   }
 
   const result = SortExtensions.sortExtensions(extensions, parsedValue)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     createExtension({ id: 'id-a', name: 'a' }),
     createExtension({ id: 'id-b', name: 'b' }),
     createExtension({ id: 'id-c', name: 'c' }),
@@ -153,7 +153,7 @@ test('sortExtensions should handle undefined parsedValue', () => {
   ]
 
   const result = SortExtensions.sortExtensions(extensions)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     createExtension({ id: 'id-a', name: 'a' }),
     createExtension({ id: 'id-b', name: 'b' }),
     createExtension({ id: 'id-c', name: 'c' }),
@@ -180,7 +180,7 @@ test('sortExtensions should handle unknown sort parameter', () => {
   }
 
   const result = SortExtensions.sortExtensions(extensions, parsedValue)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     createExtension({ id: 'id-a', name: 'a' }),
     createExtension({ id: 'id-b', name: 'b' }),
     createExtension({ id: 'id-c', name: 'c' }),
@@ -208,7 +208,7 @@ test('sortExtensions should handle extensions with same size', () => {
 
   const result = SortExtensions.sortExtensions(extensions, parsedValue)
   // When sizes are equal, the order should remain stable (based on original order)
-  expect(result).toEqual(extensions)
+  expect(result).toStrictEqual(extensions)
 })
 
 test('sortExtensions should handle extensions with same updatedDate', () => {
@@ -232,7 +232,7 @@ test('sortExtensions should handle extensions with same updatedDate', () => {
 
   const result = SortExtensions.sortExtensions(extensions, parsedValue)
   // When updatedDates are equal, the order should remain stable (based on original order)
-  expect(result).toEqual(extensions)
+  expect(result).toStrictEqual(extensions)
 })
 
 test('sortExtensions should handle zero size values', () => {
@@ -255,7 +255,7 @@ test('sortExtensions should handle zero size values', () => {
   }
 
   const result = SortExtensions.sortExtensions(extensions, parsedValue)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     createExtension({ id: 'id-positive', name: 'positive', size: 1000 }),
     createExtension({ id: 'id-zero', name: 'zero', size: 0 }),
     createExtension({ id: 'id-negative', name: 'negative', size: -100 }),
@@ -282,7 +282,7 @@ test('sortExtensions should handle zero updatedDate values', () => {
   }
 
   const result = SortExtensions.sortExtensions(extensions, parsedValue)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     createExtension({ id: 'id-positive', name: 'positive', updatedDate: 1000 }),
     createExtension({ id: 'id-zero', name: 'zero', updatedDate: 0 }),
     createExtension({ id: 'id-negative', name: 'negative', updatedDate: -100 }),
@@ -309,7 +309,7 @@ test('sortExtensions should preserve original order when all values are equal fo
   }
 
   const result = SortExtensions.sortExtensions(extensions, parsedValue)
-  expect(result).toEqual(extensions)
+  expect(result).toStrictEqual(extensions)
 })
 
 test('sortExtensions should preserve original order when all values are equal for updatedDate sort', () => {
@@ -332,5 +332,5 @@ test('sortExtensions should preserve original order when all values are equal fo
   }
 
   const result = SortExtensions.sortExtensions(extensions, parsedValue)
-  expect(result).toEqual(extensions)
+  expect(result).toStrictEqual(extensions)
 })

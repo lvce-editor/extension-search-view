@@ -37,7 +37,7 @@ test('sets main list item div with correct properties when focused', () => {
   const item = createMockVisibleItem({ focused: true, posInSet: 3, setSize: 20, top: 100 })
   const result = GetExtensionsListItemVirtualDom.getExtensionListItemVirtualDom(item)
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     ariaPosInSet: 3,
     ariaRoleDescription: AriaRoleDescription.Extension,
     ariaSetSize: 20,
@@ -54,7 +54,7 @@ test('sets main list item div with correct properties when not focused', () => {
   const item = createMockVisibleItem({ focused: false, posInSet: 5, setSize: 15, top: 200 })
   const result = GetExtensionsListItemVirtualDom.getExtensionListItemVirtualDom(item)
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     ariaPosInSet: 5,
     ariaRoleDescription: AriaRoleDescription.Extension,
     ariaSetSize: 15,
@@ -87,7 +87,7 @@ test('sets icon img with correct properties', () => {
   const item = createMockVisibleItem({ icon: 'custom-icon.png' })
   const result = GetExtensionsListItemVirtualDom.getExtensionListItemVirtualDom(item)
 
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 0,
     className: ClassNames.ExtensionListItemIcon,
     role: AriaRoles.None,
@@ -100,7 +100,7 @@ test('sets detail div with correct className', () => {
   const item = createMockVisibleItem()
   const result = GetExtensionsListItemVirtualDom.getExtensionListItemVirtualDom(item)
 
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     childCount: 3,
     className: ClassNames.ExtensionListItemDetail,
     type: VirtualDomElements.Div,
@@ -111,7 +111,7 @@ test('sets name div with correct className', () => {
   const item = createMockVisibleItem()
   const result = GetExtensionsListItemVirtualDom.getExtensionListItemVirtualDom(item)
 
-  expect(result[3]).toEqual({
+  expect(result[3]).toStrictEqual({
     childCount: 1,
     className: ClassNames.ExtensionListItemName,
     type: VirtualDomElements.Div,
@@ -122,14 +122,14 @@ test('sets name text correctly', () => {
   const item = createMockVisibleItem({ name: 'Custom Extension Name' })
   const result = GetExtensionsListItemVirtualDom.getExtensionListItemVirtualDom(item)
 
-  expect(result[4]).toEqual(text('Custom Extension Name'))
+  expect(result[4]).toStrictEqual(text('Custom Extension Name'))
 })
 
 test('sets description div with correct className', () => {
   const item = createMockVisibleItem()
   const result = GetExtensionsListItemVirtualDom.getExtensionListItemVirtualDom(item)
 
-  expect(result[5]).toEqual({
+  expect(result[5]).toStrictEqual({
     childCount: 1,
     className: ClassNames.ExtensionListItemDescription,
     type: VirtualDomElements.Div,
@@ -140,14 +140,14 @@ test('sets description text correctly', () => {
   const item = createMockVisibleItem({ description: 'Custom Description' })
   const result = GetExtensionsListItemVirtualDom.getExtensionListItemVirtualDom(item)
 
-  expect(result[6]).toEqual(text('Custom Description'))
+  expect(result[6]).toStrictEqual(text('Custom Description'))
 })
 
 test('sets footer div with correct className', () => {
   const item = createMockVisibleItem()
   const result = GetExtensionsListItemVirtualDom.getExtensionListItemVirtualDom(item)
 
-  expect(result[7]).toEqual({
+  expect(result[7]).toStrictEqual({
     childCount: 2,
     className: ClassNames.ExtensionListItemFooter,
     type: VirtualDomElements.Div,
@@ -158,7 +158,7 @@ test('sets author name div with correct className', () => {
   const item = createMockVisibleItem()
   const result = GetExtensionsListItemVirtualDom.getExtensionListItemVirtualDom(item)
 
-  expect(result[8]).toEqual({
+  expect(result[8]).toStrictEqual({
     childCount: 1,
     className: ClassNames.ExtensionListItemAuthorName,
     type: VirtualDomElements.Div,
@@ -169,14 +169,14 @@ test('sets publisher text correctly', () => {
   const item = createMockVisibleItem({ publisher: 'Custom Publisher' })
   const result = GetExtensionsListItemVirtualDom.getExtensionListItemVirtualDom(item)
 
-  expect(result[9]).toEqual(text('Custom Publisher'))
+  expect(result[9]).toStrictEqual(text('Custom Publisher'))
 })
 
 test('sets actions div with correct className', () => {
   const item = createMockVisibleItem()
   const result = GetExtensionsListItemVirtualDom.getExtensionListItemVirtualDom(item)
 
-  expect(result[10]).toEqual({
+  expect(result[10]).toStrictEqual({
     childCount: 1,
     className: ClassNames.ExtensionActions,
     type: VirtualDomElements.Div,
@@ -188,7 +188,7 @@ test('renders download count and rating in the footer', () => {
   const result = GetExtensionsListItemVirtualDom.getExtensionListItemVirtualDom(item)
 
   expect(result[7].childCount).toBe(3)
-  expect(result.slice(10, 15)).toEqual([
+  expect(result.slice(10, 15)).toStrictEqual([
     {
       childCount: 2,
       className: ClassNames.ExtensionListItemMetadata,
@@ -217,8 +217,8 @@ test('renders fallback statistics when marketplace data is unavailable', () => {
   const item = createMockVisibleItem({ builtin: false, downloadCount: undefined, rating: undefined })
   const result = GetExtensionsListItemVirtualDom.getExtensionListItemVirtualDom(item)
 
-  expect(result[12]).toEqual(text('n/a'))
-  expect(result[14]).toEqual(text('n/a'))
+  expect(result[12]).toStrictEqual(text('n/a'))
+  expect(result[14]).toStrictEqual(text('n/a'))
 })
 
 test('does not render download count or rating for builtin extensions', () => {
@@ -236,7 +236,7 @@ test('renders a linked extension indicator', () => {
   const result = GetExtensionsListItemVirtualDom.getExtensionListItemVirtualDom(item)
 
   expect(result[2].childCount).toBe(4)
-  expect(result.at(-1)).toEqual({
+  expect(result.at(-1)).toStrictEqual({
     ariaLabel: 'Linked',
     childCount: 0,
     className: `${ClassNames.MaskIcon} MaskIconLinkExternal ${ClassNames.ExtensionListItemLinkedIcon}`,
@@ -265,7 +265,7 @@ test('handles all properties correctly together', () => {
   expect(result[0].id).toBe('ExtensionActive')
   expect(result[0].className).toBe(MergeClassNames.mergeClassNames(ClassNames.ExtensionListItem, ClassNames.ExtensionActive))
   expect(result[1].src).toBe('icon.png')
-  expect(result[4]).toEqual(text('Extension Name'))
-  expect(result[6]).toEqual(text('Extension Description'))
-  expect(result[9]).toEqual(text('Publisher Name'))
+  expect(result[4]).toStrictEqual(text('Extension Name'))
+  expect(result[6]).toStrictEqual(text('Extension Description'))
+  expect(result[9]).toStrictEqual(text('Publisher Name'))
 })

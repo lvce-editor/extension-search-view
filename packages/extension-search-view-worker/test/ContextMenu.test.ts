@@ -13,7 +13,7 @@ test('show2 function calls RendererWorker.showContextMenu2 with correct paramete
     menuId: MenuEntryId.ManageExtension,
     status: 'enabled',
   })
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'ContextMenu.show2',
       123,

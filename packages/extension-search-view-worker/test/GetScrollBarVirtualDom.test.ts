@@ -7,12 +7,12 @@ import * as MergeClassNames from '../src/parts/MergeClassNames/MergeClassNames.t
 
 test('returns empty array when scrollBarHeight is 0', () => {
   const result = GetScrollBarVirtualDom.getScrollBarVirtualDom(0, 0)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('returns empty array when scrollBarHeight is negative', () => {
   const result = GetScrollBarVirtualDom.getScrollBarVirtualDom(-10, 0)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('returns scrollbar virtual dom when scrollBarHeight is positive', () => {
@@ -20,13 +20,13 @@ test('returns scrollbar virtual dom when scrollBarHeight is positive', () => {
   const scrollBarTop = 50
   const result = GetScrollBarVirtualDom.getScrollBarVirtualDom(scrollBarHeight, scrollBarTop)
   expect(result).toHaveLength(2)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: MergeClassNames.mergeClassNames(ClassNames.ScrollBar, ClassNames.ScrollBarSmall),
     onPointerDown: DomEventListenerFunctions.HandleScrollBarPointerDown,
     type: VirtualDomElements.Div,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 0,
     className: ClassNames.ScrollBarThumb,
     type: VirtualDomElements.Div,
@@ -38,7 +38,7 @@ test('returns scrollbar virtual dom with correct height and position', () => {
   const scrollBarTop = 150
   const result = GetScrollBarVirtualDom.getScrollBarVirtualDom(scrollBarHeight, scrollBarTop)
   expect(result).toHaveLength(2)
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 0,
     className: ClassNames.ScrollBarThumb,
     type: VirtualDomElements.Div,

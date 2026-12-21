@@ -8,7 +8,7 @@ test('renders the title into the parent view', () => {
     parentUid: 42,
     searchValue: '@deprecated',
   }
-  expect(RenderTitleCommand.renderTitleCommand(state)).toEqual(['Viewlet.send', 42, 'setTitle', 'Extensions: Deprecated'])
+  expect(RenderTitleCommand.renderTitleCommand(state)).toStrictEqual(['Viewlet.send', 42, 'setTitle', 'Extensions: Deprecated'])
 })
 
 test('does not render a title when there is no parent view', () => {
@@ -17,5 +17,5 @@ test('does not render a title when there is no parent view', () => {
     parentUid: undefined,
     searchValue: '@deprecated',
   }
-  expect(RenderTitleCommand.renderTitleCommand(state)).toEqual([])
+  expect(RenderTitleCommand.renderTitleCommand(state)).toStrictEqual([])
 })

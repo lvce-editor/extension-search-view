@@ -13,7 +13,7 @@ test('handleUninstall uninstalls extension and updates status', async () => {
   const id = 'test-id'
 
   const result = await HandleUninstall.handleUninstall(state, id)
-  expect(extensionManagementWorker.invocations).toEqual([['Extensions.uninstall', 'test-id']])
+  expect(extensionManagementWorker.invocations).toStrictEqual([['Extensions.uninstall', 'test-id']])
   expect(result.items[0].status).toBe('not-installed')
 })
 
@@ -32,7 +32,7 @@ test('handleUninstall shows an error dialog and preserves status when uninstall 
 
   const result = await HandleUninstall.handleUninstall(state, 'test-id')
 
-  expect(extensionManagementWorker.invocations).toEqual([['Extensions.uninstall', 'test-id']])
-  expect(rendererWorker.invocations).toEqual([['ErrorHandling.showErrorDialog', error]])
+  expect(extensionManagementWorker.invocations).toStrictEqual([['Extensions.uninstall', 'test-id']])
+  expect(rendererWorker.invocations).toStrictEqual([['ErrorHandling.showErrorDialog', error]])
   expect(result).toBe(state)
 })

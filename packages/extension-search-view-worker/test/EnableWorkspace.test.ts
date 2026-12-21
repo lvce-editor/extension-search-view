@@ -12,7 +12,7 @@ test('enableWorkspace enables the focused extension in the workspace', async () 
   const state = { ...createDefaultState(), allExtensions: [extension], focusedIndex: 0, items: [extension] }
   const result = await enableWorkspace(state)
   expect(result.items[0].status).toBe('enabled')
-  expect(mockRpc.invocations).toEqual([['Extensions.enableWorkspace', 'test-id']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.enableWorkspace', 'test-id']])
 })
 
 test('enableWorkspace returns the same state when no extension is focused', async () => {

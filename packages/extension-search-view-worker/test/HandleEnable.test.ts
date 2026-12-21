@@ -11,7 +11,7 @@ test('handleEnable enables extension and updates status', async () => {
   const extension = createExtension({ id: 'test-id' })
   const state = { ...createDefaultState(), allExtensions: [extension], items: [extension] }
   const result = await handleEnable(state, 'test-id')
-  expect(mockRpc.invocations).toEqual([['ExtensionManagement.enable', 'test-id']])
+  expect(mockRpc.invocations).toStrictEqual([['ExtensionManagement.enable', 'test-id']])
   expect(result.items[0].status).toBe('enabled')
 })
 
@@ -23,6 +23,6 @@ test('handleEnable preserves state on error', async () => {
   })
   const state = createDefaultState()
   const result = await handleEnable(state, 'test-id')
-  expect(mockRpc.invocations).toEqual([['ExtensionManagement.enable', 'test-id']])
+  expect(mockRpc.invocations).toStrictEqual([['ExtensionManagement.enable', 'test-id']])
   expect(result).toBe(state)
 })

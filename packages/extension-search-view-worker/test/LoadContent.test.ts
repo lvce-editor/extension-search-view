@@ -218,7 +218,7 @@ test('loadContentWithContext does not compound Firefox sensitivity with applicat
   const { newState } = ExtensionSearchViewStates.get(uid)
   expect(newState.scrollSensitivity).toBe(1)
   expect(newState.allExtensions).toHaveLength(1)
-  expect(mockRpc.invocations).toEqual([['Extensions.getAllExtensions', '', Remote]])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.getAllExtensions', '', Remote]])
 })
 
 test('loadContent uses normal scroll sensitivity in Chrome', async () => {
@@ -276,7 +276,7 @@ test('loadContent preserves input made while extensions are loading', async () =
   expect(newState.searchValue).toBe('@')
   expect(newState.suggestOpen).toBe(true)
   expect(newState.allExtensions).toHaveLength(1)
-  expect(mockRpc.invocations).toEqual([['Extensions.getAllExtensions', '', Remote], ['Extensions.checkForExtensionChanges']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.getAllExtensions', '', Remote], ['Extensions.checkForExtensionChanges']])
 })
 
 test('loadContent preserves input made before loading starts', async () => {
@@ -309,7 +309,7 @@ test('loadContent preserves input made before loading starts', async () => {
   expect(newState.searchValue).toBe('@')
   expect(newState.suggestOpen).toBe(true)
   expect(newState.allExtensions).toHaveLength(1)
-  expect(mockRpc.invocations).toEqual([['Extensions.getAllExtensions', '', Remote], ['Extensions.checkForExtensionChanges']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.getAllExtensions', '', Remote], ['Extensions.checkForExtensionChanges']])
 })
 
 test('loadContent does not restore saved search after clear while extensions are loading', async () => {
@@ -346,7 +346,7 @@ test('loadContent does not restore saved search after clear while extensions are
   const { newState } = ExtensionSearchViewStates.get(uid)
   expect(newState.searchValue).toBe('')
   expect(newState.allExtensions).toHaveLength(1)
-  expect(mockRpc.invocations).toEqual([['Extensions.getAllExtensions', '', Remote], ['Extensions.checkForExtensionChanges']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.getAllExtensions', '', Remote], ['Extensions.checkForExtensionChanges']])
 })
 
 test('loadContent enables auto fading scrollbar from preference', async () => {
@@ -367,7 +367,7 @@ test('loadContent enables auto fading scrollbar from preference', async () => {
   }
   const result = await loadContent(state, null)
   expect(result.autoFadeScrollBar).toBe(true)
-  expect(rendererRpc.invocations).toEqual([['Preferences.get', 'extensions.autoFadeScrollBar']])
+  expect(rendererRpc.invocations).toStrictEqual([['Preferences.get', 'extensions.autoFadeScrollBar']])
   expect(extensionManagementRpc.invocations).toHaveLength(1)
 })
 
@@ -389,7 +389,7 @@ test('loadContent keeps scrollbar visible when auto fade preference is not set',
   }
   const result = await loadContent(state, null)
   expect(result.autoFadeScrollBar).toBe(false)
-  expect(rendererRpc.invocations).toEqual([['Preferences.get', 'extensions.autoFadeScrollBar']])
+  expect(rendererRpc.invocations).toStrictEqual([['Preferences.get', 'extensions.autoFadeScrollBar']])
   expect(extensionManagementRpc.invocations).toHaveLength(1)
 })
 
@@ -420,6 +420,6 @@ test('loadContentWithContext enables auto fading scrollbar from preference', asy
 
   const { newState } = ExtensionSearchViewStates.get(uid)
   expect(newState.autoFadeScrollBar).toBe(true)
-  expect(rendererRpc.invocations).toEqual([['Preferences.get', 'extensions.autoFadeScrollBar']])
+  expect(rendererRpc.invocations).toStrictEqual([['Preferences.get', 'extensions.autoFadeScrollBar']])
   expect(extensionManagementRpc.invocations).toHaveLength(1)
 })

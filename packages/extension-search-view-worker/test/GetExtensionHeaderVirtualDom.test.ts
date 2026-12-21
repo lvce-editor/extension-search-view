@@ -7,7 +7,7 @@ test('should return correct virtual DOM structure', () => {
   const placeholder = 'Search extensions...'
   const actions: readonly InputAction[] = []
   const result = GetExtensionHeaderVirtualDom.getExtensionHeaderVirtualDom(placeholder, actions)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: 'ExtensionHeader',

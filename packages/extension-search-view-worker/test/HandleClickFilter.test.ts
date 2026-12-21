@@ -19,7 +19,7 @@ test('returns state unchanged', async () => {
   })
   const result = await handleClickFilter(state)
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['ContextMenu.show2', 123, MenuEntryId.ExtensionSearchFilter, 460, 241, { menuId: MenuEntryId.ExtensionSearchFilter, openSubMenuToLeft: true }],
   ])
 })
@@ -37,7 +37,7 @@ test('returns state with modified searchValue unchanged', async () => {
   })
   const result = await handleClickFilter(state)
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['ContextMenu.show2', 456, MenuEntryId.ExtensionSearchFilter, 110, 75, { menuId: MenuEntryId.ExtensionSearchFilter, openSubMenuToLeft: true }],
   ])
 })
@@ -73,7 +73,7 @@ test('returns state with items unchanged', async () => {
   })
   const result = await handleClickFilter(state)
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['ContextMenu.show2', 789, MenuEntryId.ExtensionSearchFilter, 60, 0, { menuId: MenuEntryId.ExtensionSearchFilter, openSubMenuToLeft: true }],
   ])
 })

@@ -9,7 +9,7 @@ test('returns empty array for unknown action type', () => {
     id: 'test-id',
     type: 999,
   }
-  expect(GetActionVirtualDom.getActionVirtualDom(action)).toEqual([])
+  expect(GetActionVirtualDom.getActionVirtualDom(action)).toStrictEqual([])
 })
 
 test('returns button virtual dom for button action type', () => {

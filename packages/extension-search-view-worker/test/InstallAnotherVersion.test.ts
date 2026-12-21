@@ -12,5 +12,5 @@ test('installAnotherVersion shows placeholder confirm and returns state', async 
   const state = createDefaultState()
   const result = await installAnotherVersion(state)
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['ConfirmPrompt.prompt', 'not implemented', undefined]])
+  expect(mockRpc.invocations).toStrictEqual([['ConfirmPrompt.prompt', 'not implemented', undefined]])
 })

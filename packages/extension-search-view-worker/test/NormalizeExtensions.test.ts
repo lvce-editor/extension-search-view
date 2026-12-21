@@ -8,7 +8,7 @@ test('normalizeExtension should normalize multiple extensions', () => {
   const result = normalizeExtensions([extension1, extension2], 1, '/assets')
 
   expect(result).toHaveLength(2)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     builtin: false,
     categories: [],
     description: 'Desc 1',
@@ -26,7 +26,7 @@ test('normalizeExtension should normalize multiple extensions', () => {
     updatedDate: 1000,
     uri: '',
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     builtin: false,
     categories: [],
     description: 'Desc 2',
@@ -48,7 +48,7 @@ test('normalizeExtension should normalize multiple extensions', () => {
 
 test('normalizeExtension should handle empty array', () => {
   const result = normalizeExtensions([], 1, '/assets')
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('normalizeExtension should handle invalid extension values', () => {
@@ -72,5 +72,5 @@ test('normalizeExtension should handle invalid extension values', () => {
     uri: '',
   }
 
-  expect(result).toEqual([expected, expected, expected])
+  expect(result).toStrictEqual([expected, expected, expected])
 })

@@ -20,7 +20,7 @@ test('returns empty array when diffResult is empty', async () => {
   ExtensionSearchViewStates.set(uid, state, state)
   const diffResult: readonly number[] = []
   const result = await Render3.render3(uid, diffResult)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('returns commands array when diffResult contains RenderSearchValue', async () => {
@@ -34,7 +34,7 @@ test('returns commands array when diffResult contains RenderSearchValue', async 
   const diffResult: readonly number[] = [DiffType.RenderSearchValue]
   const result = await Render3.render3(uid, diffResult)
   expect(Array.isArray(result)).toBe(true)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     ['Viewlet.setValueByName', 0, 'extensions', 'test'],
     ['Viewlet.send', 0, 'setTitle', 'Extensions: Marketplace'],
   ])
@@ -81,7 +81,7 @@ test('queues DOM updates and returns the parent title to the renderer worker', a
   const result = await Render3.render3(uid, [DiffType.RenderSearchValue])
 
   expect(queueCommands).toHaveBeenCalledWith(uid, [['Viewlet.setValueByName', uid, 'extensions', 'test']])
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     ['Viewlet.send', 42, 'setTitle', 'Extensions: Marketplace'],
     ['Viewlet.commitPending', uid, 17],
   ])
@@ -97,7 +97,7 @@ test('skips queueCommands when there are no renderer commands', async () => {
   const result = await Render3.render3(uid, [])
 
   expect(queueCommands).not.toHaveBeenCalled()
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('leaves focus context management with the renderer worker', async () => {
@@ -114,7 +114,7 @@ test('leaves focus context management with the renderer worker', async () => {
     ['Viewlet.setPatches', uid, []],
     ['Viewlet.focusSelector', uid, '.ListItems'],
   ])
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     ['Viewlet.setFocusContext', uid, WhenExpression.FocusExtensions],
     ['Viewlet.commitPending', uid, 23],
   ])
@@ -135,7 +135,7 @@ test('renders updates that arrive after the renderer worker computed the diff', 
   const result = await Render3.render3(uid, diffResult)
 
   expect(queueCommands).toHaveBeenCalledWith(uid, [['Viewlet.setValueByName', uid, 'extensions', '@enabled ']])
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     ['Viewlet.send', 0, 'setTitle', 'Extensions: Enabled'],
     ['Viewlet.commitPending', uid, 29],
   ])

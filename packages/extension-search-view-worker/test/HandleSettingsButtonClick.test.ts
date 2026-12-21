@@ -55,8 +55,8 @@ test('handleSettingsButtonClick shows context menu with builtin status', async (
     'ContextMenu.show2'() {},
   })
   const result = await HandleSettingsButtonClick.handleSettingsButtonClick(state, 0, 140, 165)
-  expect(result).toEqual({ ...state, focusedIndex: 0 })
-  expect(mockRpc.invocations).toEqual([
+  expect(result).toStrictEqual({ ...state, focusedIndex: 0 })
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'ContextMenu.show2',
       1,
@@ -102,7 +102,7 @@ test('handleSettingsButtonClick returns state unchanged for negative index', asy
   })
   const result = await HandleSettingsButtonClick.handleSettingsButtonClick(state, -1, 140, 165)
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('handleSettingsButtonClick returns state unchanged for index beyond items length', async () => {
@@ -139,7 +139,7 @@ test('handleSettingsButtonClick returns state unchanged for index beyond items l
   })
   const result = await HandleSettingsButtonClick.handleSettingsButtonClick(state, 10, 140, 165)
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('handleSettingsButtonClick uses pointer coordinates for menu position', async () => {
@@ -193,7 +193,7 @@ test('handleSettingsButtonClick uses pointer coordinates for menu position', asy
   })
   await HandleSettingsButtonClick.handleSettingsButtonClick(state, 1, 140, 165)
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'ContextMenu.show2',
       1,
@@ -241,7 +241,7 @@ test('handleSettingsButtonClick positions keyboard activation at the settings bu
 
   await HandleSettingsButtonClick.handleSettingsButtonClick(state, 0, 0, 0)
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'ContextMenu.show2',
       1,

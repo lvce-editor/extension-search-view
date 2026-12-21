@@ -10,7 +10,7 @@ test('returns empty array when diffResult is empty', () => {
   const newState = createDefaultState()
   const diffResult: readonly number[] = []
   const result = applyRender(oldState, newState, diffResult)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('returns single command for RenderMessage diff type', () => {
@@ -21,7 +21,7 @@ test('returns single command for RenderMessage diff type', () => {
   }
   const diffResult: readonly number[] = [DiffType.RenderMessage]
   const result = applyRender(oldState, newState, diffResult)
-  expect(result).toEqual([[RenderMethod.SetMessage, 'test message']])
+  expect(result).toStrictEqual([[RenderMethod.SetMessage, 'test message']])
 })
 
 test('returns single command for RenderSearchValue diff type', () => {
@@ -33,7 +33,7 @@ test('returns single command for RenderSearchValue diff type', () => {
   }
   const diffResult: readonly number[] = [DiffType.RenderSearchValue]
   const result = applyRender(oldState, newState, diffResult)
-  expect(result).toEqual([['Viewlet.setValueByName', 1, InputName.Extensions, 'test search']])
+  expect(result).toStrictEqual([['Viewlet.setValueByName', 1, InputName.Extensions, 'test search']])
 })
 
 test('returns multiple commands for multiple diff types', () => {
@@ -46,7 +46,7 @@ test('returns multiple commands for multiple diff types', () => {
   }
   const diffResult: readonly number[] = [DiffType.RenderMessage, DiffType.RenderSearchValue]
   const result = applyRender(oldState, newState, diffResult)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     [RenderMethod.SetMessage, 'test message'],
     ['Viewlet.setValueByName', 1, InputName.Extensions, 'test search'],
   ])
@@ -62,7 +62,7 @@ test('returns commands in correct order', () => {
   }
   const diffResult: readonly number[] = [DiffType.RenderSearchValue, DiffType.RenderMessage]
   const result = applyRender(oldState, newState, diffResult)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     ['Viewlet.setValueByName', 1, InputName.Extensions, 'test search'],
     [RenderMethod.SetMessage, 'test message'],
   ])
