@@ -33,17 +33,21 @@ export const matchesParsedValue = (extension: ExtensionListItem, parsedValue: Pa
   if (parsedValue.linked && !extension.linked) {
     return false
   }
+  if (parsedValue.mcpServers && !extension.mcpServer) {
+    return false
+  }
   if (parsedValue.id && extension.id) {
     return parsedValue.id === extension.id
   }
   if (parsedValue.category && matchesCategory(extension, parsedValue.category)) {
     return true
   }
+  const query = parsedValue.query.trim()
   if (extension.name) {
-    return matchesName(extension, parsedValue.query)
+    return matchesName(extension, query)
   }
   if (extension.id) {
-    return matchesId(extension, parsedValue.query)
+    return matchesId(extension, query)
   }
   return false
 }

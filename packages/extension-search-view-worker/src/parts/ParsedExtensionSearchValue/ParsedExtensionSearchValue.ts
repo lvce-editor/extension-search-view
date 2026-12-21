@@ -7,6 +7,7 @@ export interface ParsedExtensionSearchValue {
   readonly installed: boolean
   readonly isLocal: boolean
   readonly linked?: boolean
+  readonly mcpServers?: boolean
   readonly outdated: boolean
   readonly query: string
   readonly sort: string

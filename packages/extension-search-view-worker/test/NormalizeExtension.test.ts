@@ -23,6 +23,7 @@ test('normalizeExtension returns correct ExtensionListItem structure', () => {
     icon: '/test/assets/icons/extensionDefaultIcon.png',
     id: 'test-id',
     linked: false,
+    mcpServer: false,
     name: 'Test Extension',
     publisher: 'test-id',
     rating: 'n/a',
@@ -50,6 +51,7 @@ test('normalizeExtension handles extension with missing fields', () => {
     icon: '/test/assets/icons/extensionDefaultIcon.png',
     id: 'test-id',
     linked: false,
+    mcpServer: false,
     name: 'Test Extension',
     publisher: 'test-id',
     rating: 'n/a',
@@ -82,6 +84,7 @@ test('normalizeExtension handles different platform values', () => {
     icon: '/test/assets/icons/extensionDefaultIcon.png',
     id: 'test-id',
     linked: false,
+    mcpServer: false,
     name: 'Test Extension',
     publisher: 'test-id',
     rating: 'n/a',
@@ -143,4 +146,10 @@ test('normalizeExtension includes marketplace statistics', () => {
 
   expect(result.downloadCount).toBe('12,345')
   expect(result.rating).toBe('4.3')
+})
+
+test('normalizeExtension recognizes extensions contributing mcp servers', () => {
+  const result = NormalizeExtension.normalizeExtension({ id: 'test.mcp', mcpServers: [{ id: 'test-server' }] }, 1, '/test/assets')
+
+  expect(result.mcpServer).toBe(true)
 })

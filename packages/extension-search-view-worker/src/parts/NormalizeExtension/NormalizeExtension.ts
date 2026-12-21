@@ -7,6 +7,7 @@ import { getDownloadCount } from '../GetDownloadCount/GetDownloadCount.ts'
 import { getIcon } from '../GetIcon/GetIcon.ts'
 import { getId } from '../GetId/GetId.ts'
 import { getLinked } from '../GetLinked/GetLinked.ts'
+import { getMcpServer } from '../GetMcpServer/GetMcpServer.ts'
 import { getName } from '../GetName/GetName.ts'
 import { getPublisher } from '../GetPublisher/GetPublisher.ts'
 import { getRating } from '../GetRating/GetRating.ts'
@@ -24,6 +25,7 @@ export const normalizeExtension = (extension: unknown, platform: number, assetDi
     icon: getIcon(extension, platform, assetDir),
     id: getId(extension),
     linked: getLinked(extension),
+    mcpServer: getMcpServer(extension),
     name: getName(extension),
     publisher: getPublisher(extension),
     rating: getRating(extension),
