@@ -20,7 +20,7 @@ const matchesCategory = (extension: ExtensionListItem, category: string): boolea
     'categories' in extension &&
     Array.isArray(extension.categories) &&
     extension.categories.some((item) => {
-      return item.toLowerCase() === category
+      return item.toLowerCase() === category.toLowerCase()
     })
   )
 }
@@ -33,17 +33,23 @@ export const matchesParsedValue = (extension: ExtensionListItem, parsedValue: Pa
   if (parsedValue.linked && !extension.linked) {
     return false
   }
+  if (parsedValue.builtin && !extension.builtin) {
+    return false
+  }
   if (parsedValue.id && extension.id) {
     return parsedValue.id === extension.id
   }
-  if (parsedValue.category && matchesCategory(extension, parsedValue.category)) {
-    return true
+  // a category filter restricts the results, free text (if any) then narrows them further
+  if (parsedValue.category && !matchesCategory(extension, parsedValue.category)) {
+    return false
   }
+  // whitespace left over from removed parameters such as `@builtin @category:"ai"` is not part of the search text
+  const query = parsedValue.query.trim()
   if (extension.name) {
-    return matchesName(extension, parsedValue.query)
+    return matchesName(extension, query)
   }
   if (extension.id) {
-    return matchesId(extension, parsedValue.query)
+    return matchesId(extension, query)
   }
   return false
 }
