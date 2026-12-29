@@ -226,9 +226,9 @@ test('does not render download count or rating for builtin extensions', () => {
   const result = GetExtensionsListItemVirtualDom.getExtensionListItemVirtualDom(item)
 
   expect(result[7].childCount).toBe(2)
-  expect(result.some(({ className }) => className?.includes(ClassNames.ExtensionListItemMetadata))).toBe(false)
-  expect(result.some(({ className }) => className?.includes(ClassNames.ExtensionListItemDownloadCount))).toBe(false)
-  expect(result.some(({ className }) => className?.includes(ClassNames.ExtensionListItemRating))).toBe(false)
+  expect(result.some(({ className }) => typeof className === 'string' && className.includes(ClassNames.ExtensionListItemMetadata))).toBe(false)
+  expect(result.some(({ className }) => typeof className === 'string' && className.includes(ClassNames.ExtensionListItemDownloadCount))).toBe(false)
+  expect(result.some(({ className }) => typeof className === 'string' && className.includes(ClassNames.ExtensionListItemRating))).toBe(false)
 })
 
 test('renders a linked extension indicator', () => {
