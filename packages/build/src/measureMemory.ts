@@ -7,8 +7,11 @@ import { root } from './root.ts'
 // Refreshing extensions installed by another process (lvce install) adds 992 bytes (0.18%): 556,744 / 556,816 bytes.
 // Combining @category with other filters (#795) brought Linux to 557,268 bytes.
 // The @mcpservers filter adds 392 bytes (0.07%): 557,660 bytes (Linux) and 557,732 bytes (macOS).
-// Keep a 876-byte platform allowance above the macOS measurement.
-const threshold = 558_608
+// Dependency update in PR #800 (@lvce-editor/rpc 6.30.0, @lvce-editor/virtual-dom-worker 11.27.0,
+// @lvce-editor/viewlet-registry 5.18.0) measured 567,328 bytes on Linux (+9,572 bytes over main's 557,756).
+// Attribution is not isolated: pinning @lvce-editor/rpc back to 6.24.0 trips the TypeScript instantiation gate.
+// Keep the 876-byte platform allowance above the Linux measurement; macOS was not measured for this change.
+const threshold = 568_204
 
 const instantiations = 5_000
 

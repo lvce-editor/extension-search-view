@@ -1,7 +1,7 @@
-import { WebWorkerRpcClient } from '@lvce-editor/rpc';
-import { RendererWorker } from '@lvce-editor/rpc-registry';
-import * as CommandMap from '../CommandMap/CommandMap.ts';
-import { registerCommands } from '../ExtensionSearchViewStates/ExtensionSearchViewStates.ts';
+import { WebWorkerRpcClient } from '@lvce-editor/rpc'
+import { RendererWorker } from '@lvce-editor/rpc-registry'
+import * as CommandMap from '../CommandMap/CommandMap.ts'
+import { registerCommands } from '../ExtensionSearchViewStates/ExtensionSearchViewStates.ts'
 
 export const initializeRendererWorker = async (): Promise<void> => {
   registerCommands(CommandMap.commandMap)
@@ -9,5 +9,4 @@ export const initializeRendererWorker = async (): Promise<void> => {
     commandMap: CommandMap.commandMap,
   })
   RendererWorker.set(rpc)
-
 }

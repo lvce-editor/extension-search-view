@@ -1,4 +1,5 @@
 import { beforeEach, expect, test } from '@jest/globals'
+import type { State } from '../src/parts/State/State.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as ExtensionSearchViewStates from '../src/parts/ExtensionSearchViewStates/ExtensionSearchViewStates.ts'
 import { getComponentDom } from '../src/parts/GetComponentDom/GetComponentDom.ts'
@@ -27,7 +28,7 @@ test('rejects an invalid live component state', async () => {
   ExtensionSearchViewStates.set(uid, state, state)
 
   await expect(setComponentState(uid, { ...state, uid: 103 })).rejects.toThrow('Extension Search state uid must remain 102')
-  await expect(setComponentState(uid, [] as unknown)).rejects.toThrow('Extension Search state must be an object')
+  await expect(setComponentState(uid, [] as unknown as State)).rejects.toThrow('Extension Search state must be an object')
 })
 
 test('inspects the current virtual DOM without advancing rendered state', () => {
