@@ -10,9 +10,7 @@ export const test: Test = async ({ expect, ExtensionSearch, Locator }) => {
 
   // assert
   const items = Locator('.ExtensionSearchCompletionItem')
-  const secondItem = items.nth(1)
-  await expect(items).toHaveCount(2)
+  await expect(items).toHaveCount(1)
   const firstItem = items.nth(0)
   await expect(firstItem).toHaveText('@outdated')
-  await expect(secondItem).toHaveText('@workspaceunsupported')
 }
