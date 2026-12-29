@@ -1,8 +1,8 @@
 import { expect, test } from '@jest/globals'
 import { ExtensionManagementWorker } from '@lvce-editor/rpc-registry'
 import * as CreateDefaultState from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
+import { createExtension } from '../src/parts/CreateExtension/CreateExtension.ts'
 import * as HandleUninstallSelected from '../src/parts/HandleUninstallSelected/HandleUninstallSelected.ts'
-import { createExtension } from '../test-fixtures/CreateExtension.ts'
 
 test('uninstalls the focused extension', async () => {
   using extensionManagementWorker = ExtensionManagementWorker.registerMockRpc({

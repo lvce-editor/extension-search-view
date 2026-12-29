@@ -2,8 +2,8 @@ import { expect, test } from '@jest/globals'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import type { State } from '../src/parts/State/State.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
+import { createExtension } from '../src/parts/CreateExtension/CreateExtension.ts'
 import * as HandleInstall from '../src/parts/HandleInstall/HandleInstall.ts'
-import { createExtension } from '../test-fixtures/CreateExtension.ts'
 
 test('handleInstall installs extension and updates status', async () => {
   using mockRpc = RendererWorker.registerMockRpc({

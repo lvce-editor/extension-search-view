@@ -1,4 +1,4 @@
-import type { ExtensionListItem } from '../src/parts/ExtensionListItem/ExtensionListItem.ts'
+import type { ExtensionListItem } from '../ExtensionListItem/ExtensionListItem.ts'
 
 export const createExtension = (overrides: Partial<ExtensionListItem>): ExtensionListItem => ({
   builtin: false,

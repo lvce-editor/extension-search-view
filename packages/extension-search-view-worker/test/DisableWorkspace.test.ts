@@ -1,8 +1,8 @@
 import { expect, test } from '@jest/globals'
 import { ExtensionManagementWorker } from '@lvce-editor/rpc-registry'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
+import { createExtension } from '../src/parts/CreateExtension/CreateExtension.ts'
 import { disableWorkspace } from '../src/parts/DisableWorkspace/DisableWorkspace.ts'
-import { createExtension } from '../test-fixtures/CreateExtension.ts'
 
 test('disableWorkspace disables the focused extension in the workspace', async () => {
   using mockRpc = ExtensionManagementWorker.registerMockRpc({

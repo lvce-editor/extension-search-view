@@ -24,5 +24,5 @@
     "noUnusedLocals": true,
     "noUncheckedSideEffectImports": true
   },
-  "include": ["src", "test", "test-fixtures"]
+  "include": ["src", "test"]
 }

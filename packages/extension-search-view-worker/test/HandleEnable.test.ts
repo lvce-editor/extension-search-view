@@ -1,8 +1,8 @@
 import { expect, test } from '@jest/globals'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
+import { createExtension } from '../src/parts/CreateExtension/CreateExtension.ts'
 import { handleEnable } from '../src/parts/HandleEnable/HandleEnable.ts'
-import { createExtension } from '../test-fixtures/CreateExtension.ts'
 
 test('handleEnable enables extension and updates status', async () => {
   using mockRpc = RendererWorker.registerMockRpc({
