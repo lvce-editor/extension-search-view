@@ -9,7 +9,7 @@ export const listen = async (): Promise<void> => {
     commandMap: CommandMap.commandMap,
   })
   RendererWorker.set(rpc)
-  const dialogRpc = await LazyTransferMessagePortRpcParent.create({
+  const dialogRpc = LazyTransferMessagePortRpcParent.create({
     commandMap: {},
     send: RendererWorker.sendMessagePortToDialogWorker,
   })

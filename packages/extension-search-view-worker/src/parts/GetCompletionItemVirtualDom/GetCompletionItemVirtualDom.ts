@@ -19,7 +19,7 @@ const getRootNodeCount = (nodes: readonly VirtualDomNode[]): number => {
       const lastIndex = remainingChildCounts.length - 1
       remainingChildCounts[lastIndex]--
     }
-    remainingChildCounts.push(node.childCount)
+    remainingChildCounts.push(node.childCount ?? 0)
   }
   return count
 }
