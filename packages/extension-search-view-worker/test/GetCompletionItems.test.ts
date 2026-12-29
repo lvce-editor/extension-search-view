@@ -11,6 +11,25 @@ test('fuzzy filters extension search completions', () => {
   expect(getCompletionItems('@bti', 4)).toStrictEqual([{ highlights: [0, 2, 5, 7], label: '@builtin' }])
 })
 
+test('prefers labels starting with the query over fuzzy matches', () => {
+  expect(getCompletionItems('@in', 3)).toStrictEqual([
+    { highlights: [0, 3], label: '@installed' },
+    { highlights: [0, 1, 6, 8], label: '@sort:installs' },
+  ])
+})
+
+test('prefers prefix completions regardless of query case', () => {
+  expect(getCompletionItems('@IN', 3).map((item) => item.label)).toStrictEqual(['@installed', '@sort:installs'])
+})
+
+test('prefers prefix completions when the cursor is inside the query', () => {
+  expect(getCompletionItems('@in other', 3).map((item) => item.label)).toStrictEqual(['@installed', '@sort:installs'])
+})
+
+test('offers builtin for a prefix that only it starts with', () => {
+  expect(getCompletionItems('@b', 2).map((item) => item.label)).toStrictEqual(['@builtin'])
+})
+
 test('returns no completions for normal text', () => {
   expect(getCompletionItems('theme', 5)).toStrictEqual([])
 })
