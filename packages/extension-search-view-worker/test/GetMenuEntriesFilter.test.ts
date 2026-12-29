@@ -70,7 +70,7 @@ test('category submenu uses a registered menu and exposes executable category fi
     ExtensionSearchViewStates.set(uid, state, state)
     expect(entry.command).toBe('Extensions.filterByCategory')
     const command = commandMap['SearchExtensions.filterByCategory']
-    await command(uid, entry.args![0])
+    await command(uid, entry.args![0] as string)
     expect(ExtensionSearchViewStates.get(uid).newState.searchValue).toBe(entry.args![0])
   }
 })
