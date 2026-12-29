@@ -11,7 +11,10 @@ import { root } from './root.ts'
 // @lvce-editor/viewlet-registry 5.18.0) measured 567,328 bytes on Linux (+9,572 bytes over main's 557,756).
 // Attribution is not isolated: pinning @lvce-editor/rpc back to 6.24.0 trips the TypeScript instantiation gate.
 // Keep the 876-byte platform allowance above the Linux measurement; macOS was not measured for this change.
-const threshold = 568_204
+// Splitting listen into initializeRendererWorker and initializeDialogWorker (PR #802) measured 568,800 bytes
+// on Linux, +1,536 bytes (+0.27%) over main's 567,264 measured in the same environment (main Listen.ts swapped in).
+// Raised the threshold to that measurement plus the 876-byte platform allowance: 569,676 bytes.
+const threshold = 569_676
 
 const instantiations = 5_000
 
