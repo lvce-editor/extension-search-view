@@ -4,7 +4,7 @@ export const test: Test = async ({ ContextMenu, expect, Extension, ExtensionDeta
   // arrange
   const extensionId = 'test.commands-test'
   const extensionUri = import.meta.resolve('../fixtures/extension-commands')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
   await ExtensionSearch.open()
 
   // act

@@ -12,7 +12,8 @@ export const test: Test = async ({ expect, ExtensionSearch, Locator }) => {
 
   // assert
   const footer = Locator('.ExtensionListItemFooter')
-  await expect(footer).toHaveCSS('justify-content', 'flex-end')
+  // Chromium 158 and later report flex-end as flow-end.
+  await expect(footer).toHaveCSS('justify-content', 'flow-end')
   await expect(footer).toHaveCSS('padding-right', '2px')
 
   const author = Locator('.ExtensionListItemAuthorName')

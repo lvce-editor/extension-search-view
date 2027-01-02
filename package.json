@@ -31,8 +31,8 @@
     "printWidth": 150
   },
   "devDependencies": {
-    "@lvce-editor/eslint-config": "^20.2.0",
-    "@lvce-editor/test-with-playwright": "22.36.4",
+    "@lvce-editor/eslint-config": "^20.5.0",
+    "@lvce-editor/test-with-playwright": "22.51.2",
     "eslint": "^10.17.0",
     "prettier": "^3.10.3",
     "typescript": "^6.0.3"
